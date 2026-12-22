@@ -24,17 +24,17 @@ h2+p.lead{margin-top:0}.lead{color:var(--ink2);max-width:900px}
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin:22px 0}
 .kpi{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px}
 .kpi .v{font-size:30px;color:var(--ink);font-weight:600}.kpi .l{font-size:13px;color:var(--muted)}
-.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(520px,1fr));gap:18px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:14px 0;overflow-x:auto}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,520px),1fr));gap:18px}
+.card{min-width:0;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:14px 0;overflow-x:auto}
 table{border-collapse:collapse;width:100%;font-size:13px;font-variant-numeric:tabular-nums}
 th{text-align:left;color:var(--ink);border-bottom:2px solid var(--line);padding:7px 8px;white-space:nowrap}
 td{border-bottom:1px solid var(--line);padding:6px 8px}
 .badge{display:inline-block;padding:1px 8px;border-radius:10px;font-size:12px;font-weight:600;color:#fff}
 .b-LOW{background:var(--good)}.b-MODERATE{background:var(--warn);color:#0b0b0b}.b-HIGH{background:var(--serious)}
 .b-CRITICAL{background:var(--crit)}.note{font-size:13px;color:var(--muted)}
-.sdg{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+.sdg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
 .sdg div{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--blue);border-radius:8px;padding:14px}
-.sdg b{color:var(--ink)}ul{margin:6px 0}
+.sdg b{color:var(--ink)}ul{margin:6px 0}@media(max-width:650px){.card:has(.plotly-graph-div)>div{min-width:540px}header h1{font-size:25px}}
 """
 
 ICON = {"LOW": "✓", "MODERATE": "!", "HIGH": "▲", "CRITICAL": "✕"}
