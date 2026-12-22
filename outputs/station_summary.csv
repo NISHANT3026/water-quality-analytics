@@ -1,0 +1,25 @@
+station_id,station_name,city,state,latitude,longitude,source_type,samples,mean_WQI,median_WQI,pct_safe,critical_samples,pct_critical,main_issue,last_sample,latest_risk,latest_WQI,WQI_category,risk_score
+ST01,Wazirabad Intake,Delhi,Delhi,28.7105,77.231,River,68,115.9,118.5,0.0,68,100.0,Turbidity (100%),2026-10-14,CRITICAL,135.8,Unsuitable,100.0
+ST02,Okhla Barrage,Delhi,Delhi,28.544,77.308,River,68,116.3,119.7,0.0,68,100.0,E_coli (100%),2026-10-20,CRITICAL,120.9,Unsuitable,100.0
+ST04,Bithoor Ghat,Kanpur,Uttar Pradesh,26.61,80.27,River,71,81.4,79.6,0.0,71,100.0,E_coli (100%),2026-10-12,CRITICAL,90.0,Very Poor,100.0
+ST05,Jajmau Tannery Cluster,Kanpur,Uttar Pradesh,26.43,80.42,Groundwater,59,76.7,77.5,0.0,59,100.0,E_coli (100%),2026-10-12,CRITICAL,102.6,Very Poor,100.0
+ST06,Vapi GIDC Borewell,Vapi,Gujarat,20.37,72.91,Groundwater,62,70.0,69.6,0.0,62,100.0,E_coli (100%),2026-10-23,CRITICAL,71.7,Poor,100.0
+ST19,Bellandur Lake,Bengaluru,Karnataka,12.93,77.67,Lake/Reservoir,75,118.7,121.4,0.0,75,100.0,E_coli (100%),2026-10-14,CRITICAL,125.4,Unsuitable,100.0
+ST16,Kochi Backwaters,Kochi,Kerala,9.97,76.27,Coastal/Estuary,64,103.8,106.1,0.0,64,100.0,E_coli (100%),2026-10-20,CRITICAL,106.5,Unsuitable,100.0
+ST15,Mumbai Mahim Creek,Mumbai,Maharashtra,19.04,72.84,Coastal/Estuary,67,105.4,107.4,0.0,67,100.0,E_coli (100%),2026-10-22,CRITICAL,82.7,Unsuitable,100.0
+ST22,Guwahati Brahmaputra,Guwahati,Assam,26.19,91.74,River,62,76.3,77.2,0.0,62,100.0,E_coli (100%),2026-10-16,CRITICAL,66.6,Very Poor,100.0
+ST23,Varanasi Assi Ghat,Varanasi,Uttar Pradesh,25.29,83.01,River,70,109.0,109.9,0.0,70,100.0,E_coli (100%),2026-10-12,CRITICAL,91.7,Unsuitable,100.0
+ST20,Bhopal Upper Lake,Bhopal,Madhya Pradesh,23.25,77.34,Lake/Reservoir,65,52.7,50.8,0.0,65,100.0,E_coli (100%),2026-10-06,CRITICAL,38.4,Poor,100.0
+ST24,Pune Khadakwasla,Pune,Maharashtra,18.44,73.77,Lake/Reservoir,70,55.1,52.1,0.0,70,100.0,E_coli (100%),2026-10-08,CRITICAL,52.8,Poor,100.0
+ST10,Nadia Tubewell,Nadia,West Bengal,23.47,88.55,Groundwater,67,41.2,41.1,4.5,64,95.5,Arsenic (93%),2026-10-27,CRITICAL,40.2,Good,95.5
+ST11,Bhojpur Handpump,Bhojpur,Bihar,25.56,84.66,Groundwater,59,41.6,41.1,6.8,55,93.2,Arsenic (93%),2026-10-04,CRITICAL,36.4,Good,93.2
+ST08,Nagaur Handpump,Nagaur,Rajasthan,27.2,73.73,Groundwater,70,109.5,110.0,7.1,65,92.9,Fluoride (91%),2026-10-24,CRITICAL,116.3,Unsuitable,92.9
+ST07,Nalgonda Village Well,Nalgonda,Telangana,17.05,79.27,Groundwater,68,108.7,108.0,8.8,62,91.2,Fluoride (91%),2026-10-25,CRITICAL,145.3,Unsuitable,91.2
+ST13,Ludhiana Rural Borewell,Ludhiana,Punjab,30.9,75.85,Groundwater,74,44.2,44.8,10.8,66,89.2,Nitrate (86%),2026-10-27,CRITICAL,44.4,Good,89.2
+ST09,Barmer Tubewell,Barmer,Rajasthan,25.75,71.39,Groundwater,66,91.7,91.4,6.1,50,75.8,Fluoride (73%),2026-10-19,HIGH,74.6,Very Poor,86.66
+ST12,Bathinda Farm Well,Bathinda,Punjab,30.21,74.95,Groundwater,66,48.1,45.0,21.2,52,78.8,Nitrate (77%),2026-10-26,CRITICAL,43.3,Good,78.8
+ST14,Chennai Coastal Aquifer,Chennai,Tamil Nadu,13.05,80.28,Groundwater,65,44.2,43.5,52.3,2,3.1,Solids (37%),2026-10-19,HIGH,52.5,Good,29.86
+ST03,Chandrawal WTP Outlet,Delhi,Delhi,28.685,77.22,Treated Supply,68,26.7,27.4,72.1,16,23.5,Trihalomethanes (22%),2026-10-22,CRITICAL,31.5,Good,26.14
+ST18,T.K. Halli WTP Outlet,Bengaluru,Karnataka,12.34,77.36,Treated Supply,69,27.4,27.3,73.9,14,20.3,Trihalomethanes (17%),2026-10-13,LOW,26.1,Good,23.779999999999998
+ST17,Bhandup WTP Outlet,Mumbai,Maharashtra,19.15,72.94,Treated Supply,74,26.4,25.6,79.7,15,20.3,Trihalomethanes (15%),2026-10-16,MODERATE,16.0,Good,20.299999999999997
+ST21,Shimla Gumma Spring,Shimla,Himachal Pradesh,31.1,77.17,Spring,66,23.2,22.5,97.0,1,1.5,E_coli (2%),2026-10-26,LOW,22.6,Excellent,2.4

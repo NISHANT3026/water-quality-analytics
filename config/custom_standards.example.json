@@ -1,0 +1,5 @@
+{
+  "Solids":   {"acceptable": 500, "permissible": 1000, "source": "Utility internal target"},
+  "Fluoride": {"acceptable": 1.0, "permissible": 1.5},
+  "Uranium":  {"label": "Uranium", "unit": "mg/L", "acceptable": 0.03, "permissible": 0.03, "health_critical": true, "in_wqi": false}
+}
