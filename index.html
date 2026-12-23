@@ -1,40 +1,2746 @@
-<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Water quality analytics</title>
-<style>
-:root{--c:#174c81;--bg:#f1f6fa;--muted:#526076;--line:#d9e0e8;color:#14243a;font:16px/1.55 "Segoe UI",system-ui,sans-serif;font-variant-numeric:tabular-nums}
-*{box-sizing:border-box}body{margin:0;background:var(--bg)}main{max-width:1056px;margin:auto;padding:0 clamp(16px,4vw,40px) 36px}
-header,footer,.row{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}header,footer{padding:20px 0;border-bottom:1px solid var(--line);color:var(--muted);font-size:.9rem}header strong{color:var(--c);letter-spacing:.11em;font-size:.8rem;text-transform:uppercase}header span{padding:5px 12px;background:white;border:1px solid var(--line);border-radius:30px}
-h1,h2,h3,p{margin:0}h1{font-size:clamp(2rem,5vw,3.5rem);letter-spacing:-.045em;line-height:1.08;margin:36px 0 14px}h2{font-size:1.24rem;letter-spacing:-.02em;margin:0 0 12px}p{color:var(--muted);margin:8px 0 16px}.intro{max-width:760px;font-size:1.07rem;margin-bottom:27px}
-section,.metric{background:white;border:1px solid var(--line);border-radius:15px;padding:clamp(16px,3vw,26px);margin-bottom:16px;min-width:0}
-.grid,.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(305px,100%),1fr));gap:16px}.stats{grid-template-columns:repeat(auto-fit,minmax(min(165px,100%),1fr));gap:10px;margin:12px 0 18px}.metric{margin:0;padding:15px 18px;font-size:.88rem;color:var(--muted)}.metric b{display:block;font-size:1.7rem;letter-spacing:-.04em;color:var(--c);line-height:1.4}
-button,select,input,textarea,.btn{font:inherit;border-radius:8px;border:1px solid #bac6d3;padding:10px 14px;color:#14243a;background:white;max-width:100%}button,.btn{cursor:pointer;font-weight:600;line-height:1.4}
-button:hover,.btn:hover{border-color:var(--c);box-shadow:0 2px 8px #07112719}button.primary,button[aria-pressed=true],.btn{color:#fff;background:var(--c);border-color:var(--c);text-decoration:none}button:disabled{opacity:.5;cursor:default}
-input[type=range]{accent-color:var(--c);width:100%;padding:10px 0}input[type=radio]{accent-color:var(--c);width:18px;height:18px}label{display:block;font-weight:600;margin-bottom:8px}
-select,textarea,input:not([type=radio]){width:100%}textarea{resize:vertical}a{color:var(--c);font-weight:600}small{color:var(--muted)}
-.line{padding:14px 0;border-bottom:1px solid var(--line)}.line:last-child{border:0}.line label{display:flex;gap:10px;align-items:center;cursor:pointer}.actions{display:flex;flex-wrap:wrap;gap:9px;margin:12px 0 3px}
-.track{height:12px;border-radius:6px;background:#edf1f4;overflow:hidden;margin-top:7px}.track div{height:100%;background:var(--c);border-radius:6px;transition:width .18s}
-.notice{padding:14px 16px;background:var(--bg);border-radius:10px;margin:14px 0;overflow-wrap:anywhere}footer{border:0;font-size:.88rem}svg{width:100%;display:block}img{max-width:100%}button:focus-visible,input:focus-visible{outline:3px solid #e3a20c;outline-offset:3px}
-@media(max-width:540px){.stats{grid-template-columns:repeat(2,1fr)}.metric{padding:11px}.metric b{font-size:1.35rem}header{gap:6px}h1{margin-top:23px}.actions button{font-size:.94rem}section{border-radius:12px}}
-</style></head><body><main><header><strong>Indian monitoring network · Sample data</strong><span>Browser demo</span></header>
-<h1>Water quality analytics</h1><p class="intro">Compare 24 monitoring stations using 1,613 synthetic samples from November 2023 to October 2026. These are simulated readings for a classroom project. They cannot establish the safety of any water supply.</p><section><div class="grid"><div><label for="source">Source type</label><select id="source"></select></div><div><label for="station">Station</label><select id="station"></select></div></div><div id="summary" class="stats"></div><div id="readout" aria-live="polite"></div></section>
-<div class="grid"><section><h2>Station comparison</h2><p>Compare the mean Water Quality Index for stations in the selected source group.</p><div id="rank" style="max-height:340px;overflow:auto;padding-right:10px"></div></section>
-<section><h2>Explore the study</h2><p>See parameter thresholds, geographic patterns, seasonal trends and model performance in the detailed Plotly report.</p><div class="actions"><a class="btn" href="outputs/water_quality_report.html">Full interactive report ↗</a></div><p><small>About 5 MB. The map uses online tiles.</small></p><a href="outputs/station_summary.csv" download>Download station data</a></section></div>
-<footer> <a href="https://github.com/NISHANT3026/water-quality-analytics">View source ↗</a></footer></main>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Water Quality Analytics</title><style>
+*{box-sizing:border-box}body{background:#fcfcfb;color:#0b0b0b;font:16px/1.45 "Source Sans 3","Segoe UI",sans-serif;margin:0;display:grid;grid-template-columns:320px minmax(0,1fr)}aside{background:#f3f2ee;min-height:100vh;padding:45px 24px 28px}main{padding:23px 3.5vw;max-width:1500px;min-width:0}h1{font-size:2.45rem;letter-spacing:-.035em;line-height:1.18;margin:14px 0 16px}aside h1{font-size:2rem}p,small{color:#656460;font-size:14px}label{display:block;margin:15px 0;font-size:14px}input,select,a,button{font:inherit;color:inherit}input,select{background:#fcfcfb;display:block;padding:9px 10px;border:none;border-radius:7px;width:100%;margin-top:6px}input{padding:8px 3px}a,button{cursor:pointer;border:1px solid #cbc9c2;border-radius:8px;text-decoration:none;background:transparent;padding:7px 10px;font-size:14px}aside a{display:block;margin:10px 0}a:hover,button:hover{color:#2a78d6;border-color:#2a78d6}.columns,.split{display:flex;gap:14px}.column,.split>*{flex:1;min-width:0}.split>*:last-child{flex:1.3}section{border:1px solid #e1e0d9;border-radius:10px;padding:12px 16px;overflow:hidden}section small{color:#76736c;display:block;line-height:1.3;min-height:2.6em}section div{font-size:clamp(22px,2vw,36px);font-weight:600}nav{display:flex;flex-wrap:wrap;border-bottom:1px solid #ddd;white-space:nowrap;overflow:auto;margin:18px 0}nav button{border:0;border-radius:0;padding:12px 9px}nav button.active{color:#2a78d6;border-bottom:2px solid}table{border-collapse:collapse;width:100%;font-size:13px;white-space:nowrap}td,th{border:1px solid #deded9;padding:6px 10px}th{background:#f3f2ee}.scroll{overflow:auto;max-height:420px}.chart{min-height:270px}.notice{background:#edf3fc;padding:10px;border-radius:8px;font-size:14px}.warning{background:#fef3d7;padding:10px;color:#735315}#range{display:flex;gap:4px}#range input{min-width:0}#filters{display:none}
+@media(max-width:1150px){body{grid-template-columns:270px minmax(0,1fr)}.columns{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.split{display:block}}@media(max-width:780px){body{display:block}aside{min-height:0;padding:14px}aside h1{font-size:24px;margin:4px}main{padding:14px}h1{font-size:28px}.columns{grid-template-columns:repeat(2,minmax(0,1fr))}#filters{display:block}#side{display:none}#side.shown{display:block}}
+</style></head><body><aside><h1>💧 Water Quality Analytics</h1><p>BIS IS 10500:2012 · WHO · SDG 6 / 3 / 14</p><button id="filters" onclick="document.querySelector('#side').classList.toggle('shown')">Filters and report</button><div id="side"><a href="./outputs/water_quality_report.html">Open full interactive report ↗</a><a href="./outputs/station_summary.csv" download>Download station data</a><h2>Filters</h2><p>Filters apply to the overview.</p><label>Date range<span id="range"><input aria-label="Start date" id="start" type="date"><input aria-label="End date" id="end" type="date"></span></label><label>State<select id="state"><option value="">All</option></select></label><label>Source type<select id="source_type"><option value="">All</option></select></label><label>Station<select id="station_name"><option value="">All</option></select></label><label>Risk level<select id="risk_level"><option value="">All</option></select></label><button id="clear">Reset filters</button><hr><p>Dataset: monitoring_network · 1,613 rows · 15 parameters</p><p class="warning">Dissolved_oxygen: 46.2% missing - treat analytics for this parameter with caution.</p></div></aside><main><h1>Water Quality Assessment &amp; Safe Drinking Water Analytics</h1><p>Is the water safe, where is it unsafe, why, and is it getting better or worse?</p><p class="notice">Browser demo · Synthetic monitoring data. Run locally for uploads and sample tests. <span id="loading">Loading charts…</span></p><div class="columns"><div class="column"><section><small>Samples</small><div>1,613</div></section></div><div class="column"><section><small>Safe to drink</small><div>18.7%</div></section></div><div class="column"><section><small>Critical-risk samples</small><div>1,263</div></section></div><div class="column"><section><small>Median WQI</small><div>68</div></section></div><div class="column"><section><small>Stations</small><div>24</div></section></div><div class="column"><section><small>Contamination events</small><div>36</div></section></div></div><nav><button>📊 Overview</button><button>🗺️ Locations</button><button>🧪 Parameters</button><button>🚨 Compliance & Alerts</button><button>📈 Trends</button><button>🔬 Contamination Intelligence</button><button>🤖 Test a Sample / Model</button><button>🌍 SDG Impact</button><button>📘 Standards & Method</button></nav><article hidden><div class="split"><div class="chart" data-plot="0"></div><div class="chart" data-plot="1"></div></div><div class="chart" data-plot="2"></div><h2>Priority locations</h2><p>Ranked by risk score = 0.6 × % unsafe + 0.4 × % critical</p><div id="priority"><div class="scroll"><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>station_name</th>
+      <th>city</th>
+      <th>state</th>
+      <th>source_type</th>
+      <th>samples</th>
+      <th>mean_WQI</th>
+      <th>pct_safe</th>
+      <th>pct_critical</th>
+      <th>main_issue</th>
+      <th>latest_risk</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Wazirabad Intake</td>
+      <td>Delhi</td>
+      <td>Delhi</td>
+      <td>River</td>
+      <td>68</td>
+      <td>115.9</td>
+      <td>0.0</td>
+      <td>100.0</td>
+      <td>Turbidity (100%)</td>
+      <td>CRITICAL</td>
+    </tr>
+    <tr>
+      <td>Okhla Barrage</td>
+      <td>Delhi</td>
+      <td>Delhi</td>
+      <td>River</td>
+      <td>68</td>
+      <td>116.3</td>
+      <td>0.0</td>
+      <td>100.0</td>
+      <td>E_coli (100%)</td>
+      <td>CRITICAL</td>
+    </tr>
+    <tr>
+      <td>Bithoor Ghat</td>
+      <td>Kanpur</td>
+      <td>Uttar Pradesh</td>
+      <td>River</td>
+      <td>71</td>
+      <td>81.4</td>
+      <td>0.0</td>
+      <td>100.0</td>
+      <td>E_coli (100%)</td>
+      <td>CRITICAL</td>
+    </tr>
+    <tr>
+      <td>Jajmau Tannery Cluster</td>
+      <td>Kanpur</td>
+      <td>Uttar Pradesh</td>
+      <td>Groundwater</td>
+      <td>59</td>
+      <td>76.7</td>
+      <td>0.0</td>
+      <td>100.0</td>
+      <td>E_coli (100%)</td>
+      <td>CRITICAL</td>
+    </tr>
+    <tr>
+      <td>Vapi GIDC Borewell</td>
+      <td>Vapi</td>
+      <td>Gujarat</td>
+      <td>Groundwater</td>
+      <td>62</td>
+      <td>70.0</td>
+      <td>0.0</td>
+      <td>100.0</td>
+      <td>E_coli (100%)</td>
+      <td>CRITICAL</td>
+    </tr>
+    <tr>
+      <td>Bellandur Lake</td>
+      <td>Bengaluru</td>
+      <td>Karnataka</td>
+      <td>Lake/Reservoir</td>
+      <td>75</td>
+      <td>118.7</td>
+      <td>0.0</td>
+      <td>100.0</td>
+      <td>E_coli (100%)</td>
+      <td>CRITICAL</td>
+    </tr>
+    <tr>
+      <td>Kochi Backwaters</td>
+      <td>Kochi</td>
+      <td>Kerala</td>
+      <td>Coastal/Estuary</td>
+      <td>64</td>
+      <td>103.8</td>
+      <td>0.0</td>
+      <td>100.0</td>
+      <td>E_coli (100%)</td>
+      <td>CRITICAL</td>
+    </tr>
+    <tr>
+      <td>Mumbai Mahim Creek</td>
+      <td>Mumbai</td>
+      <td>Maharashtra</td>
+      <td>Coastal/Estuary</td>
+      <td>67</td>
+      <td>105.4</td>
+      <td>0.0</td>
+      <td>100.0</td>
+      <td>E_coli (100%)</td>
+      <td>CRITICAL</td>
+    </tr>
+    <tr>
+      <td>Guwahati Brahmaputra</td>
+      <td>Guwahati</td>
+      <td>Assam</td>
+      <td>River</td>
+      <td>62</td>
+      <td>76.3</td>
+      <td>0.0</td>
+      <td>100.0</td>
+      <td>E_coli (100%)</td>
+      <td>CRITICAL</td>
+    </tr>
+    <tr>
+      <td>Varanasi Assi Ghat</td>
+      <td>Varanasi</td>
+      <td>Uttar Pradesh</td>
+      <td>River</td>
+      <td>70</td>
+      <td>109.0</td>
+      <td>0.0</td>
+      <td>100.0</td>
+      <td>E_coli (100%)</td>
+      <td>CRITICAL</td>
+    </tr>
+  </tbody>
+</table></div></div></article><article hidden><div class="chart" data-plot="3"></div><div class="chart" data-plot="4"></div><div class="chart" data-plot="5"></div><div class="scroll"><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>station_id</th>
+      <th>station_name</th>
+      <th>city</th>
+      <th>state</th>
+      <th>latitude</th>
+      <th>longitude</th>
+      <th>source_type</th>
+      <th>samples</th>
+      <th>mean_WQI</th>
+      <th>median_WQI</th>
+      <th>pct_safe</th>
+      <th>critical_samples</th>
+      <th>pct_critical</th>
+      <th>main_issue</th>
+      <th>last_sample</th>
+      <th>latest_risk</th>
+      <th>latest_WQI</th>
+      <th>WQI_category</th>
+      <th>risk_score</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>ST01</td>
+      <td>Wazirabad Intake</td>
+      <td>Delhi</td>
+      <td>Delhi</td>
+      <td>28.7105</td>
+      <td>77.231</td>
+      <td>River</td>
+      <td>68</td>
+      <td>115.9</td>
+      <td>118.5</td>
+      <td>0.0</td>
+      <td>68</td>
+      <td>100.0</td>
+      <td>Turbidity (100%)</td>
+      <td>2026-10-14</td>
+      <td>CRITICAL</td>
+      <td>135.8</td>
+      <td>Unsuitable</td>
+      <td>100.00</td>
+    </tr>
+    <tr>
+      <td>ST02</td>
+      <td>Okhla Barrage</td>
+      <td>Delhi</td>
+      <td>Delhi</td>
+      <td>28.5440</td>
+      <td>77.308</td>
+      <td>River</td>
+      <td>68</td>
+      <td>116.3</td>
+      <td>119.7</td>
+      <td>0.0</td>
+      <td>68</td>
+      <td>100.0</td>
+      <td>E_coli (100%)</td>
+      <td>2026-10-20</td>
+      <td>CRITICAL</td>
+      <td>120.9</td>
+      <td>Unsuitable</td>
+      <td>100.00</td>
+    </tr>
+    <tr>
+      <td>ST04</td>
+      <td>Bithoor Ghat</td>
+      <td>Kanpur</td>
+      <td>Uttar Pradesh</td>
+      <td>26.6100</td>
+      <td>80.270</td>
+      <td>River</td>
+      <td>71</td>
+      <td>81.4</td>
+      <td>79.6</td>
+      <td>0.0</td>
+      <td>71</td>
+      <td>100.0</td>
+      <td>E_coli (100%)</td>
+      <td>2026-10-12</td>
+      <td>CRITICAL</td>
+      <td>90.0</td>
+      <td>Very Poor</td>
+      <td>100.00</td>
+    </tr>
+    <tr>
+      <td>ST05</td>
+      <td>Jajmau Tannery Cluster</td>
+      <td>Kanpur</td>
+      <td>Uttar Pradesh</td>
+      <td>26.4300</td>
+      <td>80.420</td>
+      <td>Groundwater</td>
+      <td>59</td>
+      <td>76.7</td>
+      <td>77.5</td>
+      <td>0.0</td>
+      <td>59</td>
+      <td>100.0</td>
+      <td>E_coli (100%)</td>
+      <td>2026-10-12</td>
+      <td>CRITICAL</td>
+      <td>102.6</td>
+      <td>Very Poor</td>
+      <td>100.00</td>
+    </tr>
+    <tr>
+      <td>ST06</td>
+      <td>Vapi GIDC Borewell</td>
+      <td>Vapi</td>
+      <td>Gujarat</td>
+      <td>20.3700</td>
+      <td>72.910</td>
+      <td>Groundwater</td>
+      <td>62</td>
+      <td>70.0</td>
+      <td>69.6</td>
+      <td>0.0</td>
+      <td>62</td>
+      <td>100.0</td>
+      <td>E_coli (100%)</td>
+      <td>2026-10-23</td>
+      <td>CRITICAL</td>
+      <td>71.7</td>
+      <td>Poor</td>
+      <td>100.00</td>
+    </tr>
+    <tr>
+      <td>ST19</td>
+      <td>Bellandur Lake</td>
+      <td>Bengaluru</td>
+      <td>Karnataka</td>
+      <td>12.9300</td>
+      <td>77.670</td>
+      <td>Lake/Reservoir</td>
+      <td>75</td>
+      <td>118.7</td>
+      <td>121.4</td>
+      <td>0.0</td>
+      <td>75</td>
+      <td>100.0</td>
+      <td>E_coli (100%)</td>
+      <td>2026-10-14</td>
+      <td>CRITICAL</td>
+      <td>125.4</td>
+      <td>Unsuitable</td>
+      <td>100.00</td>
+    </tr>
+    <tr>
+      <td>ST16</td>
+      <td>Kochi Backwaters</td>
+      <td>Kochi</td>
+      <td>Kerala</td>
+      <td>9.9700</td>
+      <td>76.270</td>
+      <td>Coastal/Estuary</td>
+      <td>64</td>
+      <td>103.8</td>
+      <td>106.1</td>
+      <td>0.0</td>
+      <td>64</td>
+      <td>100.0</td>
+      <td>E_coli (100%)</td>
+      <td>2026-10-20</td>
+      <td>CRITICAL</td>
+      <td>106.5</td>
+      <td>Unsuitable</td>
+      <td>100.00</td>
+    </tr>
+    <tr>
+      <td>ST15</td>
+      <td>Mumbai Mahim Creek</td>
+      <td>Mumbai</td>
+      <td>Maharashtra</td>
+      <td>19.0400</td>
+      <td>72.840</td>
+      <td>Coastal/Estuary</td>
+      <td>67</td>
+      <td>105.4</td>
+      <td>107.4</td>
+      <td>0.0</td>
+      <td>67</td>
+      <td>100.0</td>
+      <td>E_coli (100%)</td>
+      <td>2026-10-22</td>
+      <td>CRITICAL</td>
+      <td>82.7</td>
+      <td>Unsuitable</td>
+      <td>100.00</td>
+    </tr>
+    <tr>
+      <td>ST22</td>
+      <td>Guwahati Brahmaputra</td>
+      <td>Guwahati</td>
+      <td>Assam</td>
+      <td>26.1900</td>
+      <td>91.740</td>
+      <td>River</td>
+      <td>62</td>
+      <td>76.3</td>
+      <td>77.2</td>
+      <td>0.0</td>
+      <td>62</td>
+      <td>100.0</td>
+      <td>E_coli (100%)</td>
+      <td>2026-10-16</td>
+      <td>CRITICAL</td>
+      <td>66.6</td>
+      <td>Very Poor</td>
+      <td>100.00</td>
+    </tr>
+    <tr>
+      <td>ST23</td>
+      <td>Varanasi Assi Ghat</td>
+      <td>Varanasi</td>
+      <td>Uttar Pradesh</td>
+      <td>25.2900</td>
+      <td>83.010</td>
+      <td>River</td>
+      <td>70</td>
+      <td>109.0</td>
+      <td>109.9</td>
+      <td>0.0</td>
+      <td>70</td>
+      <td>100.0</td>
+      <td>E_coli (100%)</td>
+      <td>2026-10-12</td>
+      <td>CRITICAL</td>
+      <td>91.7</td>
+      <td>Unsuitable</td>
+      <td>100.00</td>
+    </tr>
+    <tr>
+      <td>ST20</td>
+      <td>Bhopal Upper Lake</td>
+      <td>Bhopal</td>
+      <td>Madhya Pradesh</td>
+      <td>23.2500</td>
+      <td>77.340</td>
+      <td>Lake/Reservoir</td>
+      <td>65</td>
+      <td>52.7</td>
+      <td>50.8</td>
+      <td>0.0</td>
+      <td>65</td>
+      <td>100.0</td>
+      <td>E_coli (100%)</td>
+      <td>2026-10-06</td>
+      <td>CRITICAL</td>
+      <td>38.4</td>
+      <td>Poor</td>
+      <td>100.00</td>
+    </tr>
+    <tr>
+      <td>ST24</td>
+      <td>Pune Khadakwasla</td>
+      <td>Pune</td>
+      <td>Maharashtra</td>
+      <td>18.4400</td>
+      <td>73.770</td>
+      <td>Lake/Reservoir</td>
+      <td>70</td>
+      <td>55.1</td>
+      <td>52.1</td>
+      <td>0.0</td>
+      <td>70</td>
+      <td>100.0</td>
+      <td>E_coli (100%)</td>
+      <td>2026-10-08</td>
+      <td>CRITICAL</td>
+      <td>52.8</td>
+      <td>Poor</td>
+      <td>100.00</td>
+    </tr>
+    <tr>
+      <td>ST10</td>
+      <td>Nadia Tubewell</td>
+      <td>Nadia</td>
+      <td>West Bengal</td>
+      <td>23.4700</td>
+      <td>88.550</td>
+      <td>Groundwater</td>
+      <td>67</td>
+      <td>41.2</td>
+      <td>41.1</td>
+      <td>4.5</td>
+      <td>64</td>
+      <td>95.5</td>
+      <td>Arsenic (93%)</td>
+      <td>2026-10-27</td>
+      <td>CRITICAL</td>
+      <td>40.2</td>
+      <td>Good</td>
+      <td>95.50</td>
+    </tr>
+    <tr>
+      <td>ST11</td>
+      <td>Bhojpur Handpump</td>
+      <td>Bhojpur</td>
+      <td>Bihar</td>
+      <td>25.5600</td>
+      <td>84.660</td>
+      <td>Groundwater</td>
+      <td>59</td>
+      <td>41.6</td>
+      <td>41.1</td>
+      <td>6.8</td>
+      <td>55</td>
+      <td>93.2</td>
+      <td>Arsenic (93%)</td>
+      <td>2026-10-04</td>
+      <td>CRITICAL</td>
+      <td>36.4</td>
+      <td>Good</td>
+      <td>93.20</td>
+    </tr>
+    <tr>
+      <td>ST08</td>
+      <td>Nagaur Handpump</td>
+      <td>Nagaur</td>
+      <td>Rajasthan</td>
+      <td>27.2000</td>
+      <td>73.730</td>
+      <td>Groundwater</td>
+      <td>70</td>
+      <td>109.5</td>
+      <td>110.0</td>
+      <td>7.1</td>
+      <td>65</td>
+      <td>92.9</td>
+      <td>Fluoride (91%)</td>
+      <td>2026-10-24</td>
+      <td>CRITICAL</td>
+      <td>116.3</td>
+      <td>Unsuitable</td>
+      <td>92.90</td>
+    </tr>
+    <tr>
+      <td>ST07</td>
+      <td>Nalgonda Village Well</td>
+      <td>Nalgonda</td>
+      <td>Telangana</td>
+      <td>17.0500</td>
+      <td>79.270</td>
+      <td>Groundwater</td>
+      <td>68</td>
+      <td>108.7</td>
+      <td>108.0</td>
+      <td>8.8</td>
+      <td>62</td>
+      <td>91.2</td>
+      <td>Fluoride (91%)</td>
+      <td>2026-10-25</td>
+      <td>CRITICAL</td>
+      <td>145.3</td>
+      <td>Unsuitable</td>
+      <td>91.20</td>
+    </tr>
+    <tr>
+      <td>ST13</td>
+      <td>Ludhiana Rural Borewell</td>
+      <td>Ludhiana</td>
+      <td>Punjab</td>
+      <td>30.9000</td>
+      <td>75.850</td>
+      <td>Groundwater</td>
+      <td>74</td>
+      <td>44.2</td>
+      <td>44.8</td>
+      <td>10.8</td>
+      <td>66</td>
+      <td>89.2</td>
+      <td>Nitrate (86%)</td>
+      <td>2026-10-27</td>
+      <td>CRITICAL</td>
+      <td>44.4</td>
+      <td>Good</td>
+      <td>89.20</td>
+    </tr>
+    <tr>
+      <td>ST09</td>
+      <td>Barmer Tubewell</td>
+      <td>Barmer</td>
+      <td>Rajasthan</td>
+      <td>25.7500</td>
+      <td>71.390</td>
+      <td>Groundwater</td>
+      <td>66</td>
+      <td>91.7</td>
+      <td>91.4</td>
+      <td>6.1</td>
+      <td>50</td>
+      <td>75.8</td>
+      <td>Fluoride (73%)</td>
+      <td>2026-10-19</td>
+      <td>HIGH</td>
+      <td>74.6</td>
+      <td>Very Poor</td>
+      <td>86.66</td>
+    </tr>
+    <tr>
+      <td>ST12</td>
+      <td>Bathinda Farm Well</td>
+      <td>Bathinda</td>
+      <td>Punjab</td>
+      <td>30.2100</td>
+      <td>74.950</td>
+      <td>Groundwater</td>
+      <td>66</td>
+      <td>48.1</td>
+      <td>45.0</td>
+      <td>21.2</td>
+      <td>52</td>
+      <td>78.8</td>
+      <td>Nitrate (77%)</td>
+      <td>2026-10-26</td>
+      <td>CRITICAL</td>
+      <td>43.3</td>
+      <td>Good</td>
+      <td>78.80</td>
+    </tr>
+    <tr>
+      <td>ST14</td>
+      <td>Chennai Coastal Aquifer</td>
+      <td>Chennai</td>
+      <td>Tamil Nadu</td>
+      <td>13.0500</td>
+      <td>80.280</td>
+      <td>Groundwater</td>
+      <td>65</td>
+      <td>44.2</td>
+      <td>43.5</td>
+      <td>52.3</td>
+      <td>2</td>
+      <td>3.1</td>
+      <td>Solids (37%)</td>
+      <td>2026-10-19</td>
+      <td>HIGH</td>
+      <td>52.5</td>
+      <td>Good</td>
+      <td>29.86</td>
+    </tr>
+    <tr>
+      <td>ST03</td>
+      <td>Chandrawal WTP Outlet</td>
+      <td>Delhi</td>
+      <td>Delhi</td>
+      <td>28.6850</td>
+      <td>77.220</td>
+      <td>Treated Supply</td>
+      <td>68</td>
+      <td>26.7</td>
+      <td>27.4</td>
+      <td>72.1</td>
+      <td>16</td>
+      <td>23.5</td>
+      <td>Trihalomethanes (22%)</td>
+      <td>2026-10-22</td>
+      <td>CRITICAL</td>
+      <td>31.5</td>
+      <td>Good</td>
+      <td>26.14</td>
+    </tr>
+    <tr>
+      <td>ST18</td>
+      <td>T.K. Halli WTP Outlet</td>
+      <td>Bengaluru</td>
+      <td>Karnataka</td>
+      <td>12.3400</td>
+      <td>77.360</td>
+      <td>Treated Supply</td>
+      <td>69</td>
+      <td>27.4</td>
+      <td>27.3</td>
+      <td>73.9</td>
+      <td>14</td>
+      <td>20.3</td>
+      <td>Trihalomethanes (17%)</td>
+      <td>2026-10-13</td>
+      <td>LOW</td>
+      <td>26.1</td>
+      <td>Good</td>
+      <td>23.78</td>
+    </tr>
+    <tr>
+      <td>ST17</td>
+      <td>Bhandup WTP Outlet</td>
+      <td>Mumbai</td>
+      <td>Maharashtra</td>
+      <td>19.1500</td>
+      <td>72.940</td>
+      <td>Treated Supply</td>
+      <td>74</td>
+      <td>26.4</td>
+      <td>25.6</td>
+      <td>79.7</td>
+      <td>15</td>
+      <td>20.3</td>
+      <td>Trihalomethanes (15%)</td>
+      <td>2026-10-16</td>
+      <td>MODERATE</td>
+      <td>16.0</td>
+      <td>Good</td>
+      <td>20.30</td>
+    </tr>
+    <tr>
+      <td>ST21</td>
+      <td>Shimla Gumma Spring</td>
+      <td>Shimla</td>
+      <td>Himachal Pradesh</td>
+      <td>31.1000</td>
+      <td>77.170</td>
+      <td>Spring</td>
+      <td>66</td>
+      <td>23.2</td>
+      <td>22.5</td>
+      <td>97.0</td>
+      <td>1</td>
+      <td>1.5</td>
+      <td>E_coli (2%)</td>
+      <td>2026-10-26</td>
+      <td>LOW</td>
+      <td>22.6</td>
+      <td>Excellent</td>
+      <td>2.40</td>
+    </tr>
+  </tbody>
+</table></div></article><article hidden><div class="chart" data-plot="6"></div><div class="split"><div class="chart" data-plot="7"></div><div class="chart" data-plot="8"></div></div><div class="chart" data-plot="9"></div><div class="scroll"><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>station_name</th>
+      <th>Barmer Tubewell</th>
+      <th>Bathinda Farm Well</th>
+      <th>Permissible</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th></th>
+      <td>8.000</td>
+      <td>7.350</td>
+      <td>8.50</td>
+    </tr>
+    <tr>
+      <th></th>
+      <td>541.100</td>
+      <td>324.050</td>
+      <td>600.00</td>
+    </tr>
+    <tr>
+      <th></th>
+      <td>2221.500</td>
+      <td>845.000</td>
+      <td>2000.00</td>
+    </tr>
+    <tr>
+      <th></th>
+      <td>0.450</td>
+      <td>0.400</td>
+      <td>4.00</td>
+    </tr>
+    <tr>
+      <th></th>
+      <td>321.850</td>
+      <td>107.600</td>
+      <td>400.00</td>
+    </tr>
+    <tr>
+      <th></th>
+      <td>3425.500</td>
+      <td>1255.000</td>
+      <td>1500.00</td>
+    </tr>
+    <tr>
+      <th></th>
+      <td>3.230</td>
+      <td>3.595</td>
+      <td>4.00</td>
+    </tr>
+    <tr>
+      <th></th>
+      <td>26.900</td>
+      <td>28.200</td>
+      <td>80.00</td>
+    </tr>
+    <tr>
+      <th></th>
+      <td>0.805</td>
+      <td>1.015</td>
+      <td>5.00</td>
+    </tr>
+    <tr>
+      <th></th>
+      <td>12.700</td>
+      <td>64.700</td>
+      <td>45.00</td>
+    </tr>
+    <tr>
+      <th></th>
+      <td>1.755</td>
+      <td>0.525</td>
+      <td>1.50</td>
+    </tr>
+    <tr>
+      <th></th>
+      <td>0.003</td>
+      <td>0.003</td>
+      <td>0.01</td>
+    </tr>
+    <tr>
+      <th></th>
+      <td>0.004</td>
+      <td>0.005</td>
+      <td>0.01</td>
+    </tr>
+    <tr>
+      <th></th>
+      <td>0.000</td>
+      <td>0.000</td>
+      <td>0.00</td>
+    </tr>
+    <tr>
+      <th></th>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+    </tr>
+  </tbody>
+</table></div></article><article hidden><div class="chart" data-plot="10"></div><h2>Alert log</h2><p>First 35 sample breaches</p><div class="scroll"><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>sample_id</th>
+      <th>station_id</th>
+      <th>station_name</th>
+      <th>city</th>
+      <th>sample_date</th>
+      <th>parameter</th>
+      <th>label</th>
+      <th>value</th>
+      <th>unit</th>
+      <th>limit</th>
+      <th>severity</th>
+      <th>exceedance_ratio</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>S01613</td>
+      <td>ST13</td>
+      <td>Ludhiana Rural Borewell</td>
+      <td>Ludhiana</td>
+      <td>2026-10-27</td>
+      <td>Nitrate</td>
+      <td>Nitrate (as NO3)</td>
+      <td>47.7000</td>
+      <td>mg/L</td>
+      <td>45.00</td>
+      <td>CRITICAL</td>
+      <td>1.06</td>
+    </tr>
+    <tr>
+      <td>S01612</td>
+      <td>ST10</td>
+      <td>Nadia Tubewell</td>
+      <td>Nadia</td>
+      <td>2026-10-27</td>
+      <td>Arsenic</td>
+      <td>Arsenic</td>
+      <td>0.0365</td>
+      <td>mg/L</td>
+      <td>0.01</td>
+      <td>CRITICAL</td>
+      <td>3.65</td>
+    </tr>
+    <tr>
+      <td>S01613</td>
+      <td>ST13</td>
+      <td>Ludhiana Rural Borewell</td>
+      <td>Ludhiana</td>
+      <td>2026-10-27</td>
+      <td>E_coli</td>
+      <td>E. coli</td>
+      <td>3.0000</td>
+      <td>MPN/100mL</td>
+      <td>0.00</td>
+      <td>CRITICAL</td>
+      <td>1.48</td>
+    </tr>
+    <tr>
+      <td>S01610</td>
+      <td>ST12</td>
+      <td>Bathinda Farm Well</td>
+      <td>Bathinda</td>
+      <td>2026-10-26</td>
+      <td>Nitrate</td>
+      <td>Nitrate (as NO3)</td>
+      <td>58.0000</td>
+      <td>mg/L</td>
+      <td>45.00</td>
+      <td>CRITICAL</td>
+      <td>1.29</td>
+    </tr>
+    <tr>
+      <td>S01609</td>
+      <td>ST07</td>
+      <td>Nalgonda Village Well</td>
+      <td>Nalgonda</td>
+      <td>2026-10-25</td>
+      <td>Fluoride</td>
+      <td>Fluoride</td>
+      <td>3.2300</td>
+      <td>mg/L</td>
+      <td>1.50</td>
+      <td>CRITICAL</td>
+      <td>2.15</td>
+    </tr>
+    <tr>
+      <td>S01607</td>
+      <td>ST08</td>
+      <td>Nagaur Handpump</td>
+      <td>Nagaur</td>
+      <td>2026-10-24</td>
+      <td>Fluoride</td>
+      <td>Fluoride</td>
+      <td>2.4700</td>
+      <td>mg/L</td>
+      <td>1.50</td>
+      <td>CRITICAL</td>
+      <td>1.65</td>
+    </tr>
+    <tr>
+      <td>S01606</td>
+      <td>ST06</td>
+      <td>Vapi GIDC Borewell</td>
+      <td>Vapi</td>
+      <td>2026-10-23</td>
+      <td>Lead</td>
+      <td>Lead</td>
+      <td>0.0117</td>
+      <td>mg/L</td>
+      <td>0.01</td>
+      <td>CRITICAL</td>
+      <td>1.17</td>
+    </tr>
+    <tr>
+      <td>S01606</td>
+      <td>ST06</td>
+      <td>Vapi GIDC Borewell</td>
+      <td>Vapi</td>
+      <td>2026-10-23</td>
+      <td>E_coli</td>
+      <td>E. coli</td>
+      <td>41.0000</td>
+      <td>MPN/100mL</td>
+      <td>0.00</td>
+      <td>CRITICAL</td>
+      <td>2.61</td>
+    </tr>
+    <tr>
+      <td>S01604</td>
+      <td>ST03</td>
+      <td>Chandrawal WTP Outlet</td>
+      <td>Delhi</td>
+      <td>2026-10-22</td>
+      <td>Trihalomethanes</td>
+      <td>Total Trihalomethanes</td>
+      <td>98.2000</td>
+      <td>ug/L</td>
+      <td>80.00</td>
+      <td>CRITICAL</td>
+      <td>1.23</td>
+    </tr>
+    <tr>
+      <td>S01605</td>
+      <td>ST15</td>
+      <td>Mumbai Mahim Creek</td>
+      <td>Mumbai</td>
+      <td>2026-10-22</td>
+      <td>Lead</td>
+      <td>Lead</td>
+      <td>0.0199</td>
+      <td>mg/L</td>
+      <td>0.01</td>
+      <td>CRITICAL</td>
+      <td>1.99</td>
+    </tr>
+    <tr>
+      <td>S01605</td>
+      <td>ST15</td>
+      <td>Mumbai Mahim Creek</td>
+      <td>Mumbai</td>
+      <td>2026-10-22</td>
+      <td>E_coli</td>
+      <td>E. coli</td>
+      <td>213.0000</td>
+      <td>MPN/100mL</td>
+      <td>0.00</td>
+      <td>CRITICAL</td>
+      <td>3.33</td>
+    </tr>
+    <tr>
+      <td>S01603</td>
+      <td>ST06</td>
+      <td>Vapi GIDC Borewell</td>
+      <td>Vapi</td>
+      <td>2026-10-21</td>
+      <td>Lead</td>
+      <td>Lead</td>
+      <td>0.0107</td>
+      <td>mg/L</td>
+      <td>0.01</td>
+      <td>CRITICAL</td>
+      <td>1.07</td>
+    </tr>
+    <tr>
+      <td>S01603</td>
+      <td>ST06</td>
+      <td>Vapi GIDC Borewell</td>
+      <td>Vapi</td>
+      <td>2026-10-21</td>
+      <td>E_coli</td>
+      <td>E. coli</td>
+      <td>83.0000</td>
+      <td>MPN/100mL</td>
+      <td>0.00</td>
+      <td>CRITICAL</td>
+      <td>2.92</td>
+    </tr>
+    <tr>
+      <td>S01602</td>
+      <td>ST16</td>
+      <td>Kochi Backwaters</td>
+      <td>Kochi</td>
+      <td>2026-10-20</td>
+      <td>Lead</td>
+      <td>Lead</td>
+      <td>0.0131</td>
+      <td>mg/L</td>
+      <td>0.01</td>
+      <td>CRITICAL</td>
+      <td>1.31</td>
+    </tr>
+    <tr>
+      <td>S01601</td>
+      <td>ST02</td>
+      <td>Okhla Barrage</td>
+      <td>Delhi</td>
+      <td>2026-10-20</td>
+      <td>E_coli</td>
+      <td>E. coli</td>
+      <td>855.0000</td>
+      <td>MPN/100mL</td>
+      <td>0.00</td>
+      <td>CRITICAL</td>
+      <td>3.93</td>
+    </tr>
+    <tr>
+      <td>S01602</td>
+      <td>ST16</td>
+      <td>Kochi Backwaters</td>
+      <td>Kochi</td>
+      <td>2026-10-20</td>
+      <td>E_coli</td>
+      <td>E. coli</td>
+      <td>305.0000</td>
+      <td>MPN/100mL</td>
+      <td>0.00</td>
+      <td>CRITICAL</td>
+      <td>3.48</td>
+    </tr>
+    <tr>
+      <td>S01599</td>
+      <td>ST12</td>
+      <td>Bathinda Farm Well</td>
+      <td>Bathinda</td>
+      <td>2026-10-19</td>
+      <td>Nitrate</td>
+      <td>Nitrate (as NO3)</td>
+      <td>70.6000</td>
+      <td>mg/L</td>
+      <td>45.00</td>
+      <td>CRITICAL</td>
+      <td>1.57</td>
+    </tr>
+    <tr>
+      <td>S01597</td>
+      <td>ST16</td>
+      <td>Kochi Backwaters</td>
+      <td>Kochi</td>
+      <td>2026-10-18</td>
+      <td>Lead</td>
+      <td>Lead</td>
+      <td>0.0110</td>
+      <td>mg/L</td>
+      <td>0.01</td>
+      <td>CRITICAL</td>
+      <td>1.10</td>
+    </tr>
+    <tr>
+      <td>S01597</td>
+      <td>ST16</td>
+      <td>Kochi Backwaters</td>
+      <td>Kochi</td>
+      <td>2026-10-18</td>
+      <td>E_coli</td>
+      <td>E. coli</td>
+      <td>392.0000</td>
+      <td>MPN/100mL</td>
+      <td>0.00</td>
+      <td>CRITICAL</td>
+      <td>3.59</td>
+    </tr>
+    <tr>
+      <td>S01596</td>
+      <td>ST22</td>
+      <td>Guwahati Brahmaputra</td>
+      <td>Guwahati</td>
+      <td>2026-10-16</td>
+      <td>E_coli</td>
+      <td>E. coli</td>
+      <td>63.0000</td>
+      <td>MPN/100mL</td>
+      <td>0.00</td>
+      <td>CRITICAL</td>
+      <td>2.80</td>
+    </tr>
+    <tr>
+      <td>S01593</td>
+      <td>ST02</td>
+      <td>Okhla Barrage</td>
+      <td>Delhi</td>
+      <td>2026-10-15</td>
+      <td>Lead</td>
+      <td>Lead</td>
+      <td>0.0136</td>
+      <td>mg/L</td>
+      <td>0.01</td>
+      <td>CRITICAL</td>
+      <td>1.36</td>
+    </tr>
+    <tr>
+      <td>S01593</td>
+      <td>ST02</td>
+      <td>Okhla Barrage</td>
+      <td>Delhi</td>
+      <td>2026-10-15</td>
+      <td>E_coli</td>
+      <td>E. coli</td>
+      <td>643.0000</td>
+      <td>MPN/100mL</td>
+      <td>0.00</td>
+      <td>CRITICAL</td>
+      <td>3.81</td>
+    </tr>
+    <tr>
+      <td>S01589</td>
+      <td>ST01</td>
+      <td>Wazirabad Intake</td>
+      <td>Delhi</td>
+      <td>2026-10-14</td>
+      <td>Lead</td>
+      <td>Lead</td>
+      <td>0.0120</td>
+      <td>mg/L</td>
+      <td>0.01</td>
+      <td>CRITICAL</td>
+      <td>1.20</td>
+    </tr>
+    <tr>
+      <td>S01589</td>
+      <td>ST01</td>
+      <td>Wazirabad Intake</td>
+      <td>Delhi</td>
+      <td>2026-10-14</td>
+      <td>E_coli</td>
+      <td>E. coli</td>
+      <td>1482.0000</td>
+      <td>MPN/100mL</td>
+      <td>0.00</td>
+      <td>CRITICAL</td>
+      <td>4.17</td>
+    </tr>
+    <tr>
+      <td>S01591</td>
+      <td>ST19</td>
+      <td>Bellandur Lake</td>
+      <td>Bengaluru</td>
+      <td>2026-10-14</td>
+      <td>E_coli</td>
+      <td>E. coli</td>
+      <td>988.0000</td>
+      <td>MPN/100mL</td>
+      <td>0.00</td>
+      <td>CRITICAL</td>
+      <td>3.99</td>
+    </tr>
+    <tr>
+      <td>S01592</td>
+      <td>ST22</td>
+      <td>Guwahati Brahmaputra</td>
+      <td>Guwahati</td>
+      <td>2026-10-14</td>
+      <td>E_coli</td>
+      <td>E. coli</td>
+      <td>98.0000</td>
+      <td>MPN/100mL</td>
+      <td>0.00</td>
+      <td>CRITICAL</td>
+      <td>2.99</td>
+    </tr>
+    <tr>
+      <td>S01585</td>
+      <td>ST02</td>
+      <td>Okhla Barrage</td>
+      <td>Delhi</td>
+      <td>2026-10-13</td>
+      <td>Lead</td>
+      <td>Lead</td>
+      <td>0.0103</td>
+      <td>mg/L</td>
+      <td>0.01</td>
+      <td>CRITICAL</td>
+      <td>1.03</td>
+    </tr>
+    <tr>
+      <td>S01585</td>
+      <td>ST02</td>
+      <td>Okhla Barrage</td>
+      <td>Delhi</td>
+      <td>2026-10-13</td>
+      <td>E_coli</td>
+      <td>E. coli</td>
+      <td>1502.0000</td>
+      <td>MPN/100mL</td>
+      <td>0.00</td>
+      <td>CRITICAL</td>
+      <td>4.18</td>
+    </tr>
+    <tr>
+      <td>S01586</td>
+      <td>ST15</td>
+      <td>Mumbai Mahim Creek</td>
+      <td>Mumbai</td>
+      <td>2026-10-13</td>
+      <td>E_coli</td>
+      <td>E. coli</td>
+      <td>312.0000</td>
+      <td>MPN/100mL</td>
+      <td>0.00</td>
+      <td>CRITICAL</td>
+      <td>3.49</td>
+    </tr>
+    <tr>
+      <td>S01582</td>
+      <td>ST04</td>
+      <td>Bithoor Ghat</td>
+      <td>Kanpur</td>
+      <td>2026-10-12</td>
+      <td>Lead</td>
+      <td>Lead</td>
+      <td>0.0289</td>
+      <td>mg/L</td>
+      <td>0.01</td>
+      <td>CRITICAL</td>
+      <td>2.89</td>
+    </tr>
+    <tr>
+      <td>S01583</td>
+      <td>ST05</td>
+      <td>Jajmau Tannery Cluster</td>
+      <td>Kanpur</td>
+      <td>2026-10-12</td>
+      <td>Lead</td>
+      <td>Lead</td>
+      <td>0.0409</td>
+      <td>mg/L</td>
+      <td>0.01</td>
+      <td>CRITICAL</td>
+      <td>4.09</td>
+    </tr>
+    <tr>
+      <td>S01582</td>
+      <td>ST04</td>
+      <td>Bithoor Ghat</td>
+      <td>Kanpur</td>
+      <td>2026-10-12</td>
+      <td>E_coli</td>
+      <td>E. coli</td>
+      <td>61.0000</td>
+      <td>MPN/100mL</td>
+      <td>0.00</td>
+      <td>CRITICAL</td>
+      <td>2.79</td>
+    </tr>
+    <tr>
+      <td>S01583</td>
+      <td>ST05</td>
+      <td>Jajmau Tannery Cluster</td>
+      <td>Kanpur</td>
+      <td>2026-10-12</td>
+      <td>E_coli</td>
+      <td>E. coli</td>
+      <td>25.0000</td>
+      <td>MPN/100mL</td>
+      <td>0.00</td>
+      <td>CRITICAL</td>
+      <td>2.40</td>
+    </tr>
+    <tr>
+      <td>S01584</td>
+      <td>ST23</td>
+      <td>Varanasi Assi Ghat</td>
+      <td>Varanasi</td>
+      <td>2026-10-12</td>
+      <td>E_coli</td>
+      <td>E. coli</td>
+      <td>1919.0000</td>
+      <td>MPN/100mL</td>
+      <td>0.00</td>
+      <td>CRITICAL</td>
+      <td>4.28</td>
+    </tr>
+    <tr>
+      <td>S01580</td>
+      <td>ST13</td>
+      <td>Ludhiana Rural Borewell</td>
+      <td>Ludhiana</td>
+      <td>2026-10-08</td>
+      <td>Nitrate</td>
+      <td>Nitrate (as NO3)</td>
+      <td>78.8000</td>
+      <td>mg/L</td>
+      <td>45.00</td>
+      <td>CRITICAL</td>
+      <td>1.75</td>
+    </tr>
+  </tbody>
+</table></div><h2>Latest status per station</h2><div class="scroll"><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>station_name</th>
+      <th>city</th>
+      <th>sample_date</th>
+      <th>risk_level</th>
+      <th>WQI</th>
+      <th>violations</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Bhojpur Handpump</td>
+      <td>Bhojpur</td>
+      <td>2026-10-04</td>
+      <td>CRITICAL</td>
+      <td>36.4</td>
+      <td>Arsenic</td>
+    </tr>
+    <tr>
+      <td>Bhopal Upper Lake</td>
+      <td>Bhopal</td>
+      <td>2026-10-06</td>
+      <td>CRITICAL</td>
+      <td>38.4</td>
+      <td>E_coli</td>
+    </tr>
+    <tr>
+      <td>Nadia Tubewell</td>
+      <td>Nadia</td>
+      <td>2026-10-27</td>
+      <td>CRITICAL</td>
+      <td>40.2</td>
+      <td>Arsenic</td>
+    </tr>
+    <tr>
+      <td>Bathinda Farm Well</td>
+      <td>Bathinda</td>
+      <td>2026-10-26</td>
+      <td>CRITICAL</td>
+      <td>43.3</td>
+      <td>Nitrate</td>
+    </tr>
+    <tr>
+      <td>Nalgonda Village Well</td>
+      <td>Nalgonda</td>
+      <td>2026-10-25</td>
+      <td>CRITICAL</td>
+      <td>145.3</td>
+      <td>Fluoride</td>
+    </tr>
+    <tr>
+      <td>Nagaur Handpump</td>
+      <td>Nagaur</td>
+      <td>2026-10-24</td>
+      <td>CRITICAL</td>
+      <td>116.3</td>
+      <td>Fluoride</td>
+    </tr>
+    <tr>
+      <td>Vapi GIDC Borewell</td>
+      <td>Vapi</td>
+      <td>2026-10-23</td>
+      <td>CRITICAL</td>
+      <td>71.7</td>
+      <td>Lead, E_coli</td>
+    </tr>
+    <tr>
+      <td>Mumbai Mahim Creek</td>
+      <td>Mumbai</td>
+      <td>2026-10-22</td>
+      <td>CRITICAL</td>
+      <td>82.7</td>
+      <td>Solids, Lead, E_coli</td>
+    </tr>
+    <tr>
+      <td>Chandrawal WTP Outlet</td>
+      <td>Delhi</td>
+      <td>2026-10-22</td>
+      <td>CRITICAL</td>
+      <td>31.5</td>
+      <td>Trihalomethanes</td>
+    </tr>
+    <tr>
+      <td>Kochi Backwaters</td>
+      <td>Kochi</td>
+      <td>2026-10-20</td>
+      <td>CRITICAL</td>
+      <td>106.5</td>
+      <td>Solids, Turbidity, Lead, E_coli</td>
+    </tr>
+    <tr>
+      <td>Okhla Barrage</td>
+      <td>Delhi</td>
+      <td>2026-10-20</td>
+      <td>CRITICAL</td>
+      <td>120.9</td>
+      <td>Turbidity, E_coli</td>
+    </tr>
+    <tr>
+      <td>Ludhiana Rural Borewell</td>
+      <td>Ludhiana</td>
+      <td>2026-10-27</td>
+      <td>CRITICAL</td>
+      <td>44.4</td>
+      <td>Nitrate, E_coli</td>
+    </tr>
+    <tr>
+      <td>Guwahati Brahmaputra</td>
+      <td>Guwahati</td>
+      <td>2026-10-16</td>
+      <td>CRITICAL</td>
+      <td>66.6</td>
+      <td>Turbidity, E_coli</td>
+    </tr>
+    <tr>
+      <td>Bellandur Lake</td>
+      <td>Bengaluru</td>
+      <td>2026-10-14</td>
+      <td>CRITICAL</td>
+      <td>125.4</td>
+      <td>Turbidity, E_coli</td>
+    </tr>
+    <tr>
+      <td>Wazirabad Intake</td>
+      <td>Delhi</td>
+      <td>2026-10-14</td>
+      <td>CRITICAL</td>
+      <td>135.8</td>
+      <td>Turbidity, Lead, E_coli</td>
+    </tr>
+    <tr>
+      <td>Jajmau Tannery Cluster</td>
+      <td>Kanpur</td>
+      <td>2026-10-12</td>
+      <td>CRITICAL</td>
+      <td>102.6</td>
+      <td>ph, Sulfate, Lead, E_coli</td>
+    </tr>
+    <tr>
+      <td>Bithoor Ghat</td>
+      <td>Kanpur</td>
+      <td>2026-10-12</td>
+      <td>CRITICAL</td>
+      <td>90.0</td>
+      <td>Hardness, Sulfate, Turbidity, Lead, E_coli</td>
+    </tr>
+    <tr>
+      <td>Varanasi Assi Ghat</td>
+      <td>Varanasi</td>
+      <td>2026-10-12</td>
+      <td>CRITICAL</td>
+      <td>91.7</td>
+      <td>Turbidity, E_coli</td>
+    </tr>
+    <tr>
+      <td>Pune Khadakwasla</td>
+      <td>Pune</td>
+      <td>2026-10-08</td>
+      <td>CRITICAL</td>
+      <td>52.8</td>
+      <td>E_coli</td>
+    </tr>
+    <tr>
+      <td>Chennai Coastal Aquifer</td>
+      <td>Chennai</td>
+      <td>2026-10-19</td>
+      <td>HIGH</td>
+      <td>52.5</td>
+      <td>Solids, Sulfate</td>
+    </tr>
+    <tr>
+      <td>Barmer Tubewell</td>
+      <td>Barmer</td>
+      <td>2026-10-19</td>
+      <td>HIGH</td>
+      <td>74.6</td>
+      <td>Solids, Sulfate</td>
+    </tr>
+    <tr>
+      <td>Bhandup WTP Outlet</td>
+      <td>Mumbai</td>
+      <td>2026-10-16</td>
+      <td>MODERATE</td>
+      <td>16.0</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>T.K. Halli WTP Outlet</td>
+      <td>Bengaluru</td>
+      <td>2026-10-13</td>
+      <td>LOW</td>
+      <td>26.1</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>Shimla Gumma Spring</td>
+      <td>Shimla</td>
+      <td>2026-10-26</td>
+      <td>LOW</td>
+      <td>22.6</td>
+      <td></td>
+    </tr>
+  </tbody>
+</table></div></article><article hidden><div class="chart" data-plot="11"></div><div class="chart" data-plot="12"></div><h2>Significant trends</h2><div class="scroll"><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>station_id</th>
+      <th>station_name</th>
+      <th>parameter</th>
+      <th>kendall_tau</th>
+      <th>p_value</th>
+      <th>sen_slope_per_year</th>
+      <th>pct_change_over_period</th>
+      <th>direction</th>
+      <th>n_months</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>ST13</td>
+      <td>Ludhiana Rural Borewell</td>
+      <td>Hardness</td>
+      <td>0.376</td>
+      <td>0.0012</td>
+      <td>39.439949</td>
+      <td>44.6</td>
+      <td>Deteriorating</td>
+      <td>36</td>
+    </tr>
+    <tr>
+      <td>ST05</td>
+      <td>Jajmau Tannery Cluster</td>
+      <td>Hardness</td>
+      <td>0.362</td>
+      <td>0.0019</td>
+      <td>54.328215</td>
+      <td>43.1</td>
+      <td>Deteriorating</td>
+      <td>36</td>
+    </tr>
+    <tr>
+      <td>ST12</td>
+      <td>Bathinda Farm Well</td>
+      <td>Conductivity</td>
+      <td>0.359</td>
+      <td>0.0021</td>
+      <td>129.605234</td>
+      <td>36.2</td>
+      <td>Deteriorating</td>
+      <td>36</td>
+    </tr>
+    <tr>
+      <td>ST13</td>
+      <td>Ludhiana Rural Borewell</td>
+      <td>WQI</td>
+      <td>0.356</td>
+      <td>0.0023</td>
+      <td>3.956092</td>
+      <td>29.0</td>
+      <td>Deteriorating</td>
+      <td>36</td>
+    </tr>
+    <tr>
+      <td>ST05</td>
+      <td>Jajmau Tannery Cluster</td>
+      <td>WQI</td>
+      <td>0.348</td>
+      <td>0.0029</td>
+      <td>7.776277</td>
+      <td>34.5</td>
+      <td>Deteriorating</td>
+      <td>36</td>
+    </tr>
+    <tr>
+      <td>ST05</td>
+      <td>Jajmau Tannery Cluster</td>
+      <td>Lead</td>
+      <td>0.338</td>
+      <td>0.0037</td>
+      <td>0.005781</td>
+      <td>103.2</td>
+      <td>Deteriorating</td>
+      <td>36</td>
+    </tr>
+    <tr>
+      <td>ST12</td>
+      <td>Bathinda Farm Well</td>
+      <td>Trihalomethanes</td>
+      <td>0.332</td>
+      <td>0.0051</td>
+      <td>2.983676</td>
+      <td>35.8</td>
+      <td>Deteriorating</td>
+      <td>35</td>
+    </tr>
+    <tr>
+      <td>ST05</td>
+      <td>Jajmau Tannery Cluster</td>
+      <td>Sulfate</td>
+      <td>0.331</td>
+      <td>0.0051</td>
+      <td>55.990230</td>
+      <td>53.9</td>
+      <td>Deteriorating</td>
+      <td>35</td>
+    </tr>
+    <tr>
+      <td>ST14</td>
+      <td>Chennai Coastal Aquifer</td>
+      <td>WQI</td>
+      <td>0.327</td>
+      <td>0.0050</td>
+      <td>4.010040</td>
+      <td>31.0</td>
+      <td>Deteriorating</td>
+      <td>36</td>
+    </tr>
+    <tr>
+      <td>ST02</td>
+      <td>Okhla Barrage</td>
+      <td>Hardness</td>
+      <td>0.324</td>
+      <td>0.0055</td>
+      <td>17.042938</td>
+      <td>27.4</td>
+      <td>Deteriorating</td>
+      <td>36</td>
+    </tr>
+    <tr>
+      <td>ST02</td>
+      <td>Okhla Barrage</td>
+      <td>Arsenic</td>
+      <td>0.324</td>
+      <td>0.0072</td>
+      <td>0.000993</td>
+      <td>142.1</td>
+      <td>Deteriorating</td>
+      <td>34</td>
+    </tr>
+    <tr>
+      <td>ST02</td>
+      <td>Okhla Barrage</td>
+      <td>Nitrate</td>
+      <td>0.318</td>
+      <td>0.0064</td>
+      <td>4.163564</td>
+      <td>52.4</td>
+      <td>Deteriorating</td>
+      <td>36</td>
+    </tr>
+    <tr>
+      <td>ST05</td>
+      <td>Jajmau Tannery Cluster</td>
+      <td>Organic_carbon</td>
+      <td>0.314</td>
+      <td>0.0079</td>
+      <td>1.125387</td>
+      <td>58.1</td>
+      <td>Deteriorating</td>
+      <td>35</td>
+    </tr>
+    <tr>
+      <td>ST04</td>
+      <td>Bithoor Ghat</td>
+      <td>Hardness</td>
+      <td>0.286</td>
+      <td>0.0142</td>
+      <td>34.524684</td>
+      <td>26.5</td>
+      <td>Deteriorating</td>
+      <td>36</td>
+    </tr>
+    <tr>
+      <td>ST14</td>
+      <td>Chennai Coastal Aquifer</td>
+      <td>Hardness</td>
+      <td>0.279</td>
+      <td>0.0165</td>
+      <td>49.673573</td>
+      <td>35.9</td>
+      <td>Deteriorating</td>
+      <td>36</td>
+    </tr>
+    <tr>
+      <td>ST14</td>
+      <td>Chennai Coastal Aquifer</td>
+      <td>Organic_carbon</td>
+      <td>0.264</td>
+      <td>0.0258</td>
+      <td>0.260648</td>
+      <td>25.7</td>
+      <td>Deteriorating</td>
+      <td>35</td>
+    </tr>
+    <tr>
+      <td>ST05</td>
+      <td>Jajmau Tannery Cluster</td>
+      <td>Conductivity</td>
+      <td>0.263</td>
+      <td>0.0238</td>
+      <td>177.702227</td>
+      <td>30.4</td>
+      <td>Deteriorating</td>
+      <td>36</td>
+    </tr>
+    <tr>
+      <td>ST08</td>
+      <td>Nagaur Handpump</td>
+      <td>ph</td>
+      <td>0.261</td>
+      <td>0.0277</td>
+      <td>0.110682</td>
+      <td>39.7</td>
+      <td>Deteriorating</td>
+      <td>35</td>
+    </tr>
+    <tr>
+      <td>ST02</td>
+      <td>Okhla Barrage</td>
+      <td>Turbidity</td>
+      <td>0.260</td>
+      <td>0.0255</td>
+      <td>4.598344</td>
+      <td>87.1</td>
+      <td>Deteriorating</td>
+      <td>36</td>
+    </tr>
+    <tr>
+      <td>ST05</td>
+      <td>Jajmau Tannery Cluster</td>
+      <td>Turbidity</td>
+      <td>0.259</td>
+      <td>0.0264</td>
+      <td>0.444130</td>
+      <td>55.5</td>
+      <td>Deteriorating</td>
+      <td>36</td>
+    </tr>
+    <tr>
+      <td>ST11</td>
+      <td>Bhojpur Handpump</td>
+      <td>Conductivity</td>
+      <td>0.258</td>
+      <td>0.0273</td>
+      <td>32.494049</td>
+      <td>19.0</td>
+      <td>Deteriorating</td>
+      <td>36</td>
+    </tr>
+    <tr>
+      <td>ST15</td>
+      <td>Mumbai Mahim Creek</td>
+      <td>Organic_carbon</td>
+      <td>0.254</td>
+      <td>0.0320</td>
+      <td>0.953116</td>
+      <td>38.4</td>
+      <td>Deteriorating</td>
+      <td>35</td>
+    </tr>
+    <tr>
+      <td>ST22</td>
+      <td>Guwahati Brahmaputra</td>
+      <td>Sulfate</td>
+      <td>0.251</td>
+      <td>0.0366</td>
+      <td>7.856773</td>
+      <td>27.1</td>
+      <td>Deteriorating</td>
+      <td>34</td>
+    </tr>
+    <tr>
+      <td>ST17</td>
+      <td>Bhandup WTP Outlet</td>
+      <td>Sulfate</td>
+      <td>0.250</td>
+      <td>0.0324</td>
+      <td>6.262593</td>
+      <td>21.2</td>
+      <td>Deteriorating</td>
+      <td>36</td>
+    </tr>
+    <tr>
+      <td>ST13</td>
+      <td>Ludhiana Rural Borewell</td>
+      <td>Organic_carbon</td>
+      <td>0.243</td>
+      <td>0.0408</td>
+      <td>0.257573</td>
+      <td>25.6</td>
+      <td>Deteriorating</td>
+      <td>35</td>
+    </tr>
+    <tr>
+      <td>ST02</td>
+      <td>Okhla Barrage</td>
+      <td>WQI</td>
+      <td>0.238</td>
+      <td>0.0410</td>
+      <td>4.220456</td>
+      <td>10.8</td>
+      <td>Deteriorating</td>
+      <td>36</td>
+    </tr>
+    <tr>
+      <td>ST12</td>
+      <td>Bathinda Farm Well</td>
+      <td>Organic_carbon</td>
+      <td>0.235</td>
+      <td>0.0438</td>
+      <td>0.386257</td>
+      <td>34.8</td>
+      <td>Deteriorating</td>
+      <td>36</td>
+    </tr>
+    <tr>
+      <td>ST19</td>
+      <td>Bellandur Lake</td>
+      <td>Arsenic</td>
+      <td>-0.369</td>
+      <td>0.0020</td>
+      <td>-0.000912</td>
+      <td>-68.8</td>
+      <td>Improving</td>
+      <td>35</td>
+    </tr>
+    <tr>
+      <td>ST19</td>
+      <td>Bellandur Lake</td>
+      <td>Solids</td>
+      <td>-0.364</td>
+      <td>0.0018</td>
+      <td>-94.172268</td>
+      <td>-37.4</td>
+      <td>Improving</td>
+      <td>36</td>
+    </tr>
+    <tr>
+      <td>ST19</td>
+      <td>Bellandur Lake</td>
+      <td>Sulfate</td>
+      <td>-0.337</td>
+      <td>0.0051</td>
+      <td>-9.968177</td>
+      <td>-30.3</td>
+      <td>Improving</td>
+      <td>34</td>
+    </tr>
+    <tr>
+      <td>ST23</td>
+      <td>Varanasi Assi Ghat</td>
+      <td>Hardness</td>
+      <td>-0.292</td>
+      <td>0.0122</td>
+      <td>-13.928611</td>
+      <td>-21.2</td>
+      <td>Improving</td>
+      <td>36</td>
+    </tr>
+    <tr>
+      <td>ST19</td>
+      <td>Bellandur Lake</td>
+      <td>Conductivity</td>
+      <td>-0.288</td>
+      <td>0.0137</td>
+      <td>-102.824111</td>
+      <td>-27.2</td>
+      <td>Improving</td>
+      <td>36</td>
+    </tr>
+    <tr>
+      <td>ST19</td>
+      <td>Bellandur Lake</td>
+      <td>Hardness</td>
+      <td>-0.273</td>
+      <td>0.0191</td>
+      <td>-14.462309</td>
+      <td>-23.4</td>
+      <td>Improving</td>
+      <td>36</td>
+    </tr>
+    <tr>
+      <td>ST07</td>
+      <td>Nalgonda Village Well</td>
+      <td>Nitrate</td>
+      <td>-0.268</td>
+      <td>0.0213</td>
+      <td>-1.787801</td>
+      <td>-36.0</td>
+      <td>Improving</td>
+      <td>36</td>
+    </tr>
+    <tr>
+      <td>ST19</td>
+      <td>Bellandur Lake</td>
+      <td>Nitrate</td>
+      <td>-0.264</td>
+      <td>0.0257</td>
+      <td>-2.435000</td>
+      <td>-22.0</td>
+      <td>Improving</td>
+      <td>35</td>
+    </tr>
+  </tbody>
+</table></div></article><article hidden><div class="chart" data-plot="13"></div><div class="scroll"><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>sample_id</th>
+      <th>station_name</th>
+      <th>city</th>
+      <th>sample_date</th>
+      <th>probable_source</th>
+      <th>jumped_params</th>
+      <th>max_robust_z</th>
+      <th>isolation_score</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>S00186</td>
+      <td>Barmer Tubewell</td>
+      <td>Barmer</td>
+      <td>2024-03-12</td>
+      <td>Industrial discharge</td>
+      <td>ph, Conductivity, Lead</td>
+      <td>55.4</td>
+      <td>0.586</td>
+    </tr>
+    <tr>
+      <td>S00947</td>
+      <td>Bellandur Lake</td>
+      <td>Bengaluru</td>
+      <td>2025-08-03</td>
+      <td>Industrial discharge</td>
+      <td>ph, Lead</td>
+      <td>48.0</td>
+      <td>0.539</td>
+    </tr>
+    <tr>
+      <td>S01399</td>
+      <td>Bellandur Lake</td>
+      <td>Bengaluru</td>
+      <td>2026-06-12</td>
+      <td>Industrial discharge</td>
+      <td>ph, Lead</td>
+      <td>45.4</td>
+      <td>0.600</td>
+    </tr>
+    <tr>
+      <td>S00697</td>
+      <td>Bhopal Upper Lake</td>
+      <td>Bhopal</td>
+      <td>2025-02-23</td>
+      <td>Industrial discharge</td>
+      <td>Lead</td>
+      <td>40.4</td>
+      <td>0.536</td>
+    </tr>
+    <tr>
+      <td>S01269</td>
+      <td>T.K. Halli WTP Outlet</td>
+      <td>Bengaluru</td>
+      <td>2026-03-15</td>
+      <td>Industrial discharge</td>
+      <td>ph, Lead</td>
+      <td>33.2</td>
+      <td>0.529</td>
+    </tr>
+    <tr>
+      <td>S01535</td>
+      <td>Nadia Tubewell</td>
+      <td>Nadia</td>
+      <td>2026-09-10</td>
+      <td>Industrial discharge</td>
+      <td>ph, Lead</td>
+      <td>32.3</td>
+      <td>0.518</td>
+    </tr>
+    <tr>
+      <td>S00716</td>
+      <td>Kochi Backwaters</td>
+      <td>Kochi</td>
+      <td>2025-03-08</td>
+      <td>Industrial discharge</td>
+      <td>ph, Lead</td>
+      <td>24.4</td>
+      <td>0.568</td>
+    </tr>
+    <tr>
+      <td>S01514</td>
+      <td>Okhla Barrage</td>
+      <td>Delhi</td>
+      <td>2026-08-26</td>
+      <td>Industrial discharge</td>
+      <td>ph, Lead</td>
+      <td>21.2</td>
+      <td>0.574</td>
+    </tr>
+    <tr>
+      <td>S01539</td>
+      <td>Nadia Tubewell</td>
+      <td>Nadia</td>
+      <td>2026-09-12</td>
+      <td>Industrial discharge</td>
+      <td>ph, Sulfate, Lead</td>
+      <td>17.0</td>
+      <td>0.513</td>
+    </tr>
+    <tr>
+      <td>S01434</td>
+      <td>Varanasi Assi Ghat</td>
+      <td>Varanasi</td>
+      <td>2026-07-06</td>
+      <td>Industrial discharge</td>
+      <td>ph, Sulfate, Lead</td>
+      <td>16.5</td>
+      <td>0.550</td>
+    </tr>
+    <tr>
+      <td>S00349</td>
+      <td>Varanasi Assi Ghat</td>
+      <td>Varanasi</td>
+      <td>2024-07-01</td>
+      <td>Industrial discharge</td>
+      <td>ph, Lead</td>
+      <td>16.3</td>
+      <td>0.562</td>
+    </tr>
+    <tr>
+      <td>S00176</td>
+      <td>Shimla Gumma Spring</td>
+      <td>Shimla</td>
+      <td>2024-03-06</td>
+      <td>Sewage / faecal ingress</td>
+      <td>Turbidity, E_coli</td>
+      <td>13.4</td>
+      <td>0.559</td>
+    </tr>
+    <tr>
+      <td>S00887</td>
+      <td>Bhandup WTP Outlet</td>
+      <td>Mumbai</td>
+      <td>2025-06-23</td>
+      <td>Sewage / faecal ingress</td>
+      <td>Organic_carbon, Turbidity, E_coli</td>
+      <td>13.3</td>
+      <td>0.480</td>
+    </tr>
+    <tr>
+      <td>S01228</td>
+      <td>Bathinda Farm Well</td>
+      <td>Bathinda</td>
+      <td>2026-02-17</td>
+      <td>Sewage / faecal ingress</td>
+      <td>Turbidity, Nitrate, E_coli</td>
+      <td>13.3</td>
+      <td>0.451</td>
+    </tr>
+    <tr>
+      <td>S00700</td>
+      <td>Bathinda Farm Well</td>
+      <td>Bathinda</td>
+      <td>2025-02-25</td>
+      <td>Sewage / faecal ingress</td>
+      <td>Turbidity, E_coli</td>
+      <td>13.2</td>
+      <td>0.445</td>
+    </tr>
+    <tr>
+      <td>S00231</td>
+      <td>Bathinda Farm Well</td>
+      <td>Bathinda</td>
+      <td>2024-04-05</td>
+      <td>Sewage / faecal ingress</td>
+      <td>Organic_carbon, E_coli</td>
+      <td>12.4</td>
+      <td>0.424</td>
+    </tr>
+    <tr>
+      <td>S00953</td>
+      <td>Barmer Tubewell</td>
+      <td>Barmer</td>
+      <td>2025-08-07</td>
+      <td>Sewage / faecal ingress</td>
+      <td>Organic_carbon, E_coli</td>
+      <td>12.1</td>
+      <td>0.484</td>
+    </tr>
+    <tr>
+      <td>S00979</td>
+      <td>Bathinda Farm Well</td>
+      <td>Bathinda</td>
+      <td>2025-08-18</td>
+      <td>Sewage / faecal ingress</td>
+      <td>Organic_carbon, Nitrate, E_coli</td>
+      <td>11.7</td>
+      <td>0.461</td>
+    </tr>
+    <tr>
+      <td>S01187</td>
+      <td>Vapi GIDC Borewell</td>
+      <td>Vapi</td>
+      <td>2026-01-19</td>
+      <td>Disinfection fault (over-chlorination / DBPs)</td>
+      <td>Chloramines, Trihalomethanes, Turbidity</td>
+      <td>11.4</td>
+      <td>0.525</td>
+    </tr>
+    <tr>
+      <td>S00871</td>
+      <td>Bellandur Lake</td>
+      <td>Bengaluru</td>
+      <td>2025-06-13</td>
+      <td>Disinfection fault (over-chlorination / DBPs)</td>
+      <td>Chloramines, Trihalomethanes</td>
+      <td>10.9</td>
+      <td>0.542</td>
+    </tr>
+    <tr>
+      <td>S00380</td>
+      <td>Vapi GIDC Borewell</td>
+      <td>Vapi</td>
+      <td>2024-07-21</td>
+      <td>Industrial discharge</td>
+      <td>Lead</td>
+      <td>10.8</td>
+      <td>0.540</td>
+    </tr>
+    <tr>
+      <td>S01069</td>
+      <td>Bellandur Lake</td>
+      <td>Bengaluru</td>
+      <td>2025-10-18</td>
+      <td>Disinfection fault (over-chlorination / DBPs)</td>
+      <td>Chloramines, Trihalomethanes</td>
+      <td>10.2</td>
+      <td>0.530</td>
+    </tr>
+    <tr>
+      <td>S00652</td>
+      <td>Nadia Tubewell</td>
+      <td>Nadia</td>
+      <td>2025-01-24</td>
+      <td>Disinfection fault (over-chlorination / DBPs)</td>
+      <td>Chloramines, Trihalomethanes</td>
+      <td>10.0</td>
+      <td>0.497</td>
+    </tr>
+    <tr>
+      <td>S00975</td>
+      <td>Kochi Backwaters</td>
+      <td>Kochi</td>
+      <td>2025-08-16</td>
+      <td>Disinfection fault (over-chlorination / DBPs)</td>
+      <td>Chloramines, Trihalomethanes</td>
+      <td>9.0</td>
+      <td>0.536</td>
+    </tr>
+    <tr>
+      <td>S01347</td>
+      <td>Vapi GIDC Borewell</td>
+      <td>Vapi</td>
+      <td>2026-05-09</td>
+      <td>Industrial discharge</td>
+      <td>Lead</td>
+      <td>8.9</td>
+      <td>0.553</td>
+    </tr>
+    <tr>
+      <td>S00488</td>
+      <td>Bhojpur Handpump</td>
+      <td>Bhojpur</td>
+      <td>2024-10-03</td>
+      <td>Disinfection fault (over-chlorination / DBPs)</td>
+      <td>Chloramines, Trihalomethanes, Turbidity</td>
+      <td>7.7</td>
+      <td>0.488</td>
+    </tr>
+    <tr>
+      <td>S00646</td>
+      <td>Nagaur Handpump</td>
+      <td>Nagaur</td>
+      <td>2025-01-19</td>
+      <td>Disinfection fault (over-chlorination / DBPs)</td>
+      <td>Chloramines, Trihalomethanes</td>
+      <td>7.4</td>
+      <td>0.486</td>
+    </tr>
+    <tr>
+      <td>S01546</td>
+      <td>Shimla Gumma Spring</td>
+      <td>Shimla</td>
+      <td>2026-09-18</td>
+      <td>Industrial discharge</td>
+      <td>ph</td>
+      <td>7.4</td>
+      <td>0.571</td>
+    </tr>
+    <tr>
+      <td>S01391</td>
+      <td>Nagaur Handpump</td>
+      <td>Nagaur</td>
+      <td>2026-06-08</td>
+      <td>Disinfection fault (over-chlorination / DBPs)</td>
+      <td>Chloramines, Trihalomethanes, Turbidity</td>
+      <td>7.3</td>
+      <td>0.523</td>
+    </tr>
+    <tr>
+      <td>S00300</td>
+      <td>Varanasi Assi Ghat</td>
+      <td>Varanasi</td>
+      <td>2024-05-21</td>
+      <td>Disinfection fault (over-chlorination / DBPs)</td>
+      <td>Chloramines, Trihalomethanes</td>
+      <td>7.3</td>
+      <td>0.508</td>
+    </tr>
+    <tr>
+      <td>S00223</td>
+      <td>Bhojpur Handpump</td>
+      <td>Bhojpur</td>
+      <td>2024-04-01</td>
+      <td>Disinfection fault (over-chlorination / DBPs)</td>
+      <td>Chloramines, Trihalomethanes, Turbidity</td>
+      <td>6.8</td>
+      <td>0.553</td>
+    </tr>
+    <tr>
+      <td>S00932</td>
+      <td>Jajmau Tannery Cluster</td>
+      <td>Kanpur</td>
+      <td>2025-07-24</td>
+      <td>Disinfection fault (over-chlorination / DBPs)</td>
+      <td>Chloramines, Trihalomethanes</td>
+      <td>6.7</td>
+      <td>0.531</td>
+    </tr>
+    <tr>
+      <td>S00146</td>
+      <td>T.K. Halli WTP Outlet</td>
+      <td>Bengaluru</td>
+      <td>2024-02-13</td>
+      <td>Disinfection fault (over-chlorination / DBPs)</td>
+      <td>Chloramines, Turbidity</td>
+      <td>6.5</td>
+      <td>0.510</td>
+    </tr>
+    <tr>
+      <td>S00017</td>
+      <td>Bhandup WTP Outlet</td>
+      <td>Mumbai</td>
+      <td>2023-11-14</td>
+      <td>Disinfection fault (over-chlorination / DBPs)</td>
+      <td>Chloramines, Turbidity</td>
+      <td>6.0</td>
+      <td>0.469</td>
+    </tr>
+    <tr>
+      <td>S00466</td>
+      <td>Bithoor Ghat</td>
+      <td>Kanpur</td>
+      <td>2024-09-18</td>
+      <td>Industrial discharge</td>
+      <td>Lead</td>
+      <td>5.8</td>
+      <td>0.555</td>
+    </tr>
+  </tbody>
+</table></div><div class="chart" data-plot="14"></div><div class="scroll"><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>station_name</th>
+      <th>city</th>
+      <th>source_type</th>
+      <th>cluster_profile</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Nadia Tubewell</td>
+      <td>Nadia</td>
+      <td>Groundwater</td>
+      <td>High Arsenic</td>
+    </tr>
+    <tr>
+      <td>Bhojpur Handpump</td>
+      <td>Bhojpur</td>
+      <td>Groundwater</td>
+      <td>High Arsenic</td>
+    </tr>
+    <tr>
+      <td>Chandrawal WTP Outlet</td>
+      <td>Delhi</td>
+      <td>Treated Supply</td>
+      <td>High Chloramines &amp; High Total Trihalomethanes</td>
+    </tr>
+    <tr>
+      <td>Bhandup WTP Outlet</td>
+      <td>Mumbai</td>
+      <td>Treated Supply</td>
+      <td>High Chloramines &amp; High Total Trihalomethanes</td>
+    </tr>
+    <tr>
+      <td>T.K. Halli WTP Outlet</td>
+      <td>Bengaluru</td>
+      <td>Treated Supply</td>
+      <td>High Chloramines &amp; High Total Trihalomethanes</td>
+    </tr>
+    <tr>
+      <td>Nalgonda Village Well</td>
+      <td>Nalgonda</td>
+      <td>Groundwater</td>
+      <td>High Fluoride &amp; High pH</td>
+    </tr>
+    <tr>
+      <td>Nagaur Handpump</td>
+      <td>Nagaur</td>
+      <td>Groundwater</td>
+      <td>High Fluoride &amp; High pH</td>
+    </tr>
+    <tr>
+      <td>Barmer Tubewell</td>
+      <td>Barmer</td>
+      <td>Groundwater</td>
+      <td>High Fluoride &amp; High pH</td>
+    </tr>
+    <tr>
+      <td>Bithoor Ghat</td>
+      <td>Kanpur</td>
+      <td>River</td>
+      <td>High Lead &amp; High Sulfate</td>
+    </tr>
+    <tr>
+      <td>Jajmau Tannery Cluster</td>
+      <td>Kanpur</td>
+      <td>Groundwater</td>
+      <td>High Lead &amp; High Sulfate</td>
+    </tr>
+    <tr>
+      <td>Vapi GIDC Borewell</td>
+      <td>Vapi</td>
+      <td>Groundwater</td>
+      <td>High Lead &amp; High Sulfate</td>
+    </tr>
+    <tr>
+      <td>Bathinda Farm Well</td>
+      <td>Bathinda</td>
+      <td>Groundwater</td>
+      <td>High Nitrate &amp; High Total Hardness</td>
+    </tr>
+    <tr>
+      <td>Ludhiana Rural Borewell</td>
+      <td>Ludhiana</td>
+      <td>Groundwater</td>
+      <td>High Nitrate &amp; High Total Hardness</td>
+    </tr>
+    <tr>
+      <td>Chennai Coastal Aquifer</td>
+      <td>Chennai</td>
+      <td>Groundwater</td>
+      <td>High Nitrate &amp; High Total Hardness</td>
+    </tr>
+    <tr>
+      <td>Wazirabad Intake</td>
+      <td>Delhi</td>
+      <td>River</td>
+      <td>High Turbidity &amp; High E. coli</td>
+    </tr>
+    <tr>
+      <td>Okhla Barrage</td>
+      <td>Delhi</td>
+      <td>River</td>
+      <td>High Turbidity &amp; High E. coli</td>
+    </tr>
+    <tr>
+      <td>Mumbai Mahim Creek</td>
+      <td>Mumbai</td>
+      <td>Coastal/Estuary</td>
+      <td>High Turbidity &amp; High E. coli</td>
+    </tr>
+    <tr>
+      <td>Kochi Backwaters</td>
+      <td>Kochi</td>
+      <td>Coastal/Estuary</td>
+      <td>High Turbidity &amp; High E. coli</td>
+    </tr>
+    <tr>
+      <td>Bellandur Lake</td>
+      <td>Bengaluru</td>
+      <td>Lake/Reservoir</td>
+      <td>High Turbidity &amp; High E. coli</td>
+    </tr>
+    <tr>
+      <td>Varanasi Assi Ghat</td>
+      <td>Varanasi</td>
+      <td>River</td>
+      <td>High Turbidity &amp; High E. coli</td>
+    </tr>
+    <tr>
+      <td>Bhopal Upper Lake</td>
+      <td>Bhopal</td>
+      <td>Lake/Reservoir</td>
+      <td>Low-impact / clean profile</td>
+    </tr>
+    <tr>
+      <td>Shimla Gumma Spring</td>
+      <td>Shimla</td>
+      <td>Spring</td>
+      <td>Low-impact / clean profile</td>
+    </tr>
+    <tr>
+      <td>Guwahati Brahmaputra</td>
+      <td>Guwahati</td>
+      <td>River</td>
+      <td>Low-impact / clean profile</td>
+    </tr>
+    <tr>
+      <td>Pune Khadakwasla</td>
+      <td>Pune</td>
+      <td>Lake/Reservoir</td>
+      <td>Low-impact / clean profile</td>
+    </tr>
+  </tbody>
+</table></div></article><article hidden><h2>Test a water sample</h2><p>New lab results and batch scoring require the local application. The model results shown here use synthetic samples.</p><h2>Model performance</h2><div class="split"><div class="chart" data-plot="15"></div><div class="chart" data-plot="17"></div></div><div class="split"><div class="chart" data-plot="16"></div><div class="chart" data-plot="18"></div></div></article><article hidden><div class="tab"><h2>Contribution to the Sustainable Development Goals</h2><div class="columns"><div class="column"><h3>SDG 6 · Clean Water &amp; Sanitation</h3><section><small>6.1.1 proxy — treated supply meeting all limits</small><div>75.4%</div></section><section><small>6.3.2 proxy — ambient water bodies with WQI ≤ 50</small><div>8.2%</div></section></div><div class="column"><h3>SDG 3 · Good Health &amp; Well-being</h3><section><small>Samples with E. coli above limit</small><div>837</div></section><section><small>Samples with Arsenic above limit</small><div>118</div></section><section><small>Samples with Fluoride above limit</small><div>174</div></section><section><small>Samples with Nitrate (as NO3) above limit</small><div>129</div></section><section><small>Samples with Lead above limit</small><div>326</div></section></div><div class="column"><h3>SDG 14 · Life Below Water</h3><section><small>Surface samples with DO &lt; 5 mg/L (stress for aquatic life)</small><div>63.8%</div></section><section><small>Estuary samples – median nitrate (mg/L)</small><div>12.1</div></section><section><small>Estuary samples with E. coli detected</small><div>100.0%</div></section></div></div><p>Proxies computed from monitoring data; official SDG indicators need population-weighted service data.</p><div class="divider"></div><h2>Export</h2><div class="button"></div></div></article><article hidden><h2>Drinking-water standards in use</h2><div class="scroll"><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>name</th>
+      <th>label</th>
+      <th>unit</th>
+      <th>acceptable</th>
+      <th>permissible</th>
+      <th>lower</th>
+      <th>health_critical</th>
+      <th>in_wqi</th>
+      <th>affects_safety</th>
+      <th>ideal</th>
+      <th>wqi_si</th>
+      <th>source</th>
+      <th>note</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>ph</td>
+      <td>pH</td>
+      <td></td>
+      <td>8.50</td>
+      <td>8.50</td>
+      <td>6.5</td>
+      <td>False</td>
+      <td>True</td>
+      <td>True</td>
+      <td>7.0</td>
+      <td>NaN</td>
+      <td>BIS IS 10500:2012</td>
+      <td>Acceptable range 6.5 - 8.5</td>
+    </tr>
+    <tr>
+      <td>Hardness</td>
+      <td>Total Hardness (as CaCO3)</td>
+      <td>mg/L</td>
+      <td>200.00</td>
+      <td>600.00</td>
+      <td>NaN</td>
+      <td>False</td>
+      <td>True</td>
+      <td>True</td>
+      <td>0.0</td>
+      <td>NaN</td>
+      <td>BIS IS 10500:2012</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>Solids</td>
+      <td>Total Dissolved Solids</td>
+      <td>mg/L</td>
+      <td>500.00</td>
+      <td>2000.00</td>
+      <td>NaN</td>
+      <td>False</td>
+      <td>True</td>
+      <td>True</td>
+      <td>0.0</td>
+      <td>NaN</td>
+      <td>BIS IS 10500:2012</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>Chloramines</td>
+      <td>Chloramines</td>
+      <td>mg/L</td>
+      <td>4.00</td>
+      <td>4.00</td>
+      <td>NaN</td>
+      <td>False</td>
+      <td>False</td>
+      <td>True</td>
+      <td>0.0</td>
+      <td>NaN</td>
+      <td>BIS IS 10500 / US EPA MRDL</td>
+      <td>Residual disinfectant is desirable; only the maximum is regulated</td>
+    </tr>
+    <tr>
+      <td>Sulfate</td>
+      <td>Sulfate</td>
+      <td>mg/L</td>
+      <td>200.00</td>
+      <td>400.00</td>
+      <td>NaN</td>
+      <td>False</td>
+      <td>True</td>
+      <td>True</td>
+      <td>0.0</td>
+      <td>NaN</td>
+      <td>BIS IS 10500:2012</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>Conductivity</td>
+      <td>Electrical Conductivity</td>
+      <td>uS/cm</td>
+      <td>400.00</td>
+      <td>1500.00</td>
+      <td>NaN</td>
+      <td>False</td>
+      <td>True</td>
+      <td>False</td>
+      <td>0.0</td>
+      <td>NaN</td>
+      <td>WHO (advisory)</td>
+      <td>No health-based guideline; advisory limit</td>
+    </tr>
+    <tr>
+      <td>Organic_carbon</td>
+      <td>Total Organic Carbon</td>
+      <td>mg/L</td>
+      <td>2.00</td>
+      <td>4.00</td>
+      <td>NaN</td>
+      <td>False</td>
+      <td>True</td>
+      <td>False</td>
+      <td>0.0</td>
+      <td>4.0</td>
+      <td>US EPA</td>
+      <td>No health-based limit; DBP-precursor indicator. &lt;2 treated, &lt;4 source</td>
+    </tr>
+    <tr>
+      <td>Trihalomethanes</td>
+      <td>Total Trihalomethanes</td>
+      <td>ug/L</td>
+      <td>80.00</td>
+      <td>80.00</td>
+      <td>NaN</td>
+      <td>True</td>
+      <td>True</td>
+      <td>True</td>
+      <td>0.0</td>
+      <td>NaN</td>
+      <td>US EPA MCL / WHO</td>
+      <td>Disinfection by-product, carcinogenic</td>
+    </tr>
+    <tr>
+      <td>Turbidity</td>
+      <td>Turbidity</td>
+      <td>NTU</td>
+      <td>1.00</td>
+      <td>5.00</td>
+      <td>NaN</td>
+      <td>False</td>
+      <td>True</td>
+      <td>True</td>
+      <td>0.0</td>
+      <td>5.0</td>
+      <td>BIS IS 10500 / WHO</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>Nitrate</td>
+      <td>Nitrate (as NO3)</td>
+      <td>mg/L</td>
+      <td>45.00</td>
+      <td>45.00</td>
+      <td>NaN</td>
+      <td>True</td>
+      <td>True</td>
+      <td>True</td>
+      <td>0.0</td>
+      <td>NaN</td>
+      <td>BIS IS 10500:2012</td>
+      <td>Blue-baby syndrome; agricultural run-off</td>
+    </tr>
+    <tr>
+      <td>Fluoride</td>
+      <td>Fluoride</td>
+      <td>mg/L</td>
+      <td>1.00</td>
+      <td>1.50</td>
+      <td>NaN</td>
+      <td>True</td>
+      <td>True</td>
+      <td>True</td>
+      <td>0.0</td>
+      <td>1.5</td>
+      <td>BIS IS 10500:2012</td>
+      <td>Dental/skeletal fluorosis; geogenic</td>
+    </tr>
+    <tr>
+      <td>Arsenic</td>
+      <td>Arsenic</td>
+      <td>mg/L</td>
+      <td>0.01</td>
+      <td>0.01</td>
+      <td>NaN</td>
+      <td>True</td>
+      <td>False</td>
+      <td>True</td>
+      <td>0.0</td>
+      <td>NaN</td>
+      <td>BIS IS 10500:2012</td>
+      <td>Carcinogen; geogenic groundwater</td>
+    </tr>
+    <tr>
+      <td>Lead</td>
+      <td>Lead</td>
+      <td>mg/L</td>
+      <td>0.01</td>
+      <td>0.01</td>
+      <td>NaN</td>
+      <td>True</td>
+      <td>False</td>
+      <td>True</td>
+      <td>0.0</td>
+      <td>NaN</td>
+      <td>BIS IS 10500:2012</td>
+      <td>Neurotoxin; old pipes / industrial</td>
+    </tr>
+    <tr>
+      <td>E_coli</td>
+      <td>E. coli</td>
+      <td>MPN/100mL</td>
+      <td>0.00</td>
+      <td>0.00</td>
+      <td>NaN</td>
+      <td>True</td>
+      <td>False</td>
+      <td>True</td>
+      <td>0.0</td>
+      <td>NaN</td>
+      <td>BIS IS 10500:2012</td>
+      <td>Must not be detectable in any 100 mL sample</td>
+    </tr>
+    <tr>
+      <td>Dissolved_oxygen</td>
+      <td>Dissolved Oxygen</td>
+      <td>mg/L</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>5.0</td>
+      <td>False</td>
+      <td>True</td>
+      <td>False</td>
+      <td>14.6</td>
+      <td>NaN</td>
+      <td>CPCB Class B/C (aquatic life)</td>
+      <td>Ecological indicator for SDG 14; &gt;=5 mg/L</td>
+    </tr>
+  </tbody>
+</table></div><h2>WQI weights</h2><div class="scroll"><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>parameter</th>
+      <th>standard_Si</th>
+      <th>relative_weight</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>ph</td>
+      <td>8.5</td>
+      <td>0.0793</td>
+    </tr>
+    <tr>
+      <td>Hardness</td>
+      <td>200.0</td>
+      <td>0.0034</td>
+    </tr>
+    <tr>
+      <td>Solids</td>
+      <td>500.0</td>
+      <td>0.0013</td>
+    </tr>
+    <tr>
+      <td>Sulfate</td>
+      <td>200.0</td>
+      <td>0.0034</td>
+    </tr>
+    <tr>
+      <td>Conductivity</td>
+      <td>400.0</td>
+      <td>0.0017</td>
+    </tr>
+    <tr>
+      <td>Organic_carbon</td>
+      <td>4.0</td>
+      <td>0.1685</td>
+    </tr>
+    <tr>
+      <td>Trihalomethanes</td>
+      <td>80.0</td>
+      <td>0.0084</td>
+    </tr>
+    <tr>
+      <td>Turbidity</td>
+      <td>5.0</td>
+      <td>0.1348</td>
+    </tr>
+    <tr>
+      <td>Nitrate</td>
+      <td>45.0</td>
+      <td>0.0150</td>
+    </tr>
+    <tr>
+      <td>Fluoride</td>
+      <td>1.5</td>
+      <td>0.4494</td>
+    </tr>
+    <tr>
+      <td>Dissolved_oxygen</td>
+      <td>5.0</td>
+      <td>0.1348</td>
+    </tr>
+  </tbody>
+</table></div></article></main>
 <script>
-"use strict";
-const $=id=>document.getElementById(id), metric=(k,v)=>'<div class="metric">'+k+'<b>'+v+'</b></div>', bar=(name,value,pct)=>'<div class="line"><div class="row"><span>'+name+'</span><b>'+value+'</b></div><div class="track"><div style="width:'+Math.min(100,Math.max(0,pct))+'%"></div></div></div>';
-const records=[{"station_id":"ST09","station_name":"Barmer Tubewell","city":"Barmer","state":"Rajasthan","latitude":"25.75","longitude":"71.39","source_type":"Groundwater","samples":"66","mean_WQI":"91.7","median_WQI":"91.4","pct_safe":"6.1","critical_samples":"50","pct_critical":"75.8","main_issue":"Fluoride (73%)","last_sample":"2026-10-19","latest_risk":"HIGH","latest_WQI":"74.6","WQI_category":"Very Poor","risk_score":"86.66"},{"station_id":"ST12","station_name":"Bathinda Farm Well","city":"Bathinda","state":"Punjab","latitude":"30.21","longitude":"74.95","source_type":"Groundwater","samples":"66","mean_WQI":"48.1","median_WQI":"45.0","pct_safe":"21.2","critical_samples":"52","pct_critical":"78.8","main_issue":"Nitrate (77%)","last_sample":"2026-10-26","latest_risk":"CRITICAL","latest_WQI":"43.3","WQI_category":"Good","risk_score":"78.8"},{"station_id":"ST19","station_name":"Bellandur Lake","city":"Bengaluru","state":"Karnataka","latitude":"12.93","longitude":"77.67","source_type":"Lake/Reservoir","samples":"75","mean_WQI":"118.7","median_WQI":"121.4","pct_safe":"0.0","critical_samples":"75","pct_critical":"100.0","main_issue":"E_coli (100%)","last_sample":"2026-10-14","latest_risk":"CRITICAL","latest_WQI":"125.4","WQI_category":"Unsuitable","risk_score":"100.0"},{"station_id":"ST18","station_name":"T.K. Halli WTP Outlet","city":"Bengaluru","state":"Karnataka","latitude":"12.34","longitude":"77.36","source_type":"Treated Supply","samples":"69","mean_WQI":"27.4","median_WQI":"27.3","pct_safe":"73.9","critical_samples":"14","pct_critical":"20.3","main_issue":"Trihalomethanes (17%)","last_sample":"2026-10-13","latest_risk":"LOW","latest_WQI":"26.1","WQI_category":"Good","risk_score":"23.779999999999998"},{"station_id":"ST11","station_name":"Bhojpur Handpump","city":"Bhojpur","state":"Bihar","latitude":"25.56","longitude":"84.66","source_type":"Groundwater","samples":"59","mean_WQI":"41.6","median_WQI":"41.1","pct_safe":"6.8","critical_samples":"55","pct_critical":"93.2","main_issue":"Arsenic (93%)","last_sample":"2026-10-04","latest_risk":"CRITICAL","latest_WQI":"36.4","WQI_category":"Good","risk_score":"93.2"},{"station_id":"ST20","station_name":"Bhopal Upper Lake","city":"Bhopal","state":"Madhya Pradesh","latitude":"23.25","longitude":"77.34","source_type":"Lake/Reservoir","samples":"65","mean_WQI":"52.7","median_WQI":"50.8","pct_safe":"0.0","critical_samples":"65","pct_critical":"100.0","main_issue":"E_coli (100%)","last_sample":"2026-10-06","latest_risk":"CRITICAL","latest_WQI":"38.4","WQI_category":"Poor","risk_score":"100.0"},{"station_id":"ST14","station_name":"Chennai Coastal Aquifer","city":"Chennai","state":"Tamil Nadu","latitude":"13.05","longitude":"80.28","source_type":"Groundwater","samples":"65","mean_WQI":"44.2","median_WQI":"43.5","pct_safe":"52.3","critical_samples":"2","pct_critical":"3.1","main_issue":"Solids (37%)","last_sample":"2026-10-19","latest_risk":"HIGH","latest_WQI":"52.5","WQI_category":"Good","risk_score":"29.86"},{"station_id":"ST01","station_name":"Wazirabad Intake","city":"Delhi","state":"Delhi","latitude":"28.7105","longitude":"77.231","source_type":"River","samples":"68","mean_WQI":"115.9","median_WQI":"118.5","pct_safe":"0.0","critical_samples":"68","pct_critical":"100.0","main_issue":"Turbidity (100%)","last_sample":"2026-10-14","latest_risk":"CRITICAL","latest_WQI":"135.8","WQI_category":"Unsuitable","risk_score":"100.0"},{"station_id":"ST02","station_name":"Okhla Barrage","city":"Delhi","state":"Delhi","latitude":"28.544","longitude":"77.308","source_type":"River","samples":"68","mean_WQI":"116.3","median_WQI":"119.7","pct_safe":"0.0","critical_samples":"68","pct_critical":"100.0","main_issue":"E_coli (100%)","last_sample":"2026-10-20","latest_risk":"CRITICAL","latest_WQI":"120.9","WQI_category":"Unsuitable","risk_score":"100.0"},{"station_id":"ST03","station_name":"Chandrawal WTP Outlet","city":"Delhi","state":"Delhi","latitude":"28.685","longitude":"77.22","source_type":"Treated Supply","samples":"68","mean_WQI":"26.7","median_WQI":"27.4","pct_safe":"72.1","critical_samples":"16","pct_critical":"23.5","main_issue":"Trihalomethanes (22%)","last_sample":"2026-10-22","latest_risk":"CRITICAL","latest_WQI":"31.5","WQI_category":"Good","risk_score":"26.14"},{"station_id":"ST22","station_name":"Guwahati Brahmaputra","city":"Guwahati","state":"Assam","latitude":"26.19","longitude":"91.74","source_type":"River","samples":"62","mean_WQI":"76.3","median_WQI":"77.2","pct_safe":"0.0","critical_samples":"62","pct_critical":"100.0","main_issue":"E_coli (100%)","last_sample":"2026-10-16","latest_risk":"CRITICAL","latest_WQI":"66.6","WQI_category":"Very Poor","risk_score":"100.0"},{"station_id":"ST04","station_name":"Bithoor Ghat","city":"Kanpur","state":"Uttar Pradesh","latitude":"26.61","longitude":"80.27","source_type":"River","samples":"71","mean_WQI":"81.4","median_WQI":"79.6","pct_safe":"0.0","critical_samples":"71","pct_critical":"100.0","main_issue":"E_coli (100%)","last_sample":"2026-10-12","latest_risk":"CRITICAL","latest_WQI":"90.0","WQI_category":"Very Poor","risk_score":"100.0"},{"station_id":"ST05","station_name":"Jajmau Tannery Cluster","city":"Kanpur","state":"Uttar Pradesh","latitude":"26.43","longitude":"80.42","source_type":"Groundwater","samples":"59","mean_WQI":"76.7","median_WQI":"77.5","pct_safe":"0.0","critical_samples":"59","pct_critical":"100.0","main_issue":"E_coli (100%)","last_sample":"2026-10-12","latest_risk":"CRITICAL","latest_WQI":"102.6","WQI_category":"Very Poor","risk_score":"100.0"},{"station_id":"ST16","station_name":"Kochi Backwaters","city":"Kochi","state":"Kerala","latitude":"9.97","longitude":"76.27","source_type":"Coastal/Estuary","samples":"64","mean_WQI":"103.8","median_WQI":"106.1","pct_safe":"0.0","critical_samples":"64","pct_critical":"100.0","main_issue":"E_coli (100%)","last_sample":"2026-10-20","latest_risk":"CRITICAL","latest_WQI":"106.5","WQI_category":"Unsuitable","risk_score":"100.0"},{"station_id":"ST13","station_name":"Ludhiana Rural Borewell","city":"Ludhiana","state":"Punjab","latitude":"30.9","longitude":"75.85","source_type":"Groundwater","samples":"74","mean_WQI":"44.2","median_WQI":"44.8","pct_safe":"10.8","critical_samples":"66","pct_critical":"89.2","main_issue":"Nitrate (86%)","last_sample":"2026-10-27","latest_risk":"CRITICAL","latest_WQI":"44.4","WQI_category":"Good","risk_score":"89.2"},{"station_id":"ST15","station_name":"Mumbai Mahim Creek","city":"Mumbai","state":"Maharashtra","latitude":"19.04","longitude":"72.84","source_type":"Coastal/Estuary","samples":"67","mean_WQI":"105.4","median_WQI":"107.4","pct_safe":"0.0","critical_samples":"67","pct_critical":"100.0","main_issue":"E_coli (100%)","last_sample":"2026-10-22","latest_risk":"CRITICAL","latest_WQI":"82.7","WQI_category":"Unsuitable","risk_score":"100.0"},{"station_id":"ST17","station_name":"Bhandup WTP Outlet","city":"Mumbai","state":"Maharashtra","latitude":"19.15","longitude":"72.94","source_type":"Treated Supply","samples":"74","mean_WQI":"26.4","median_WQI":"25.6","pct_safe":"79.7","critical_samples":"15","pct_critical":"20.3","main_issue":"Trihalomethanes (15%)","last_sample":"2026-10-16","latest_risk":"MODERATE","latest_WQI":"16.0","WQI_category":"Good","risk_score":"20.299999999999997"},{"station_id":"ST10","station_name":"Nadia Tubewell","city":"Nadia","state":"West Bengal","latitude":"23.47","longitude":"88.55","source_type":"Groundwater","samples":"67","mean_WQI":"41.2","median_WQI":"41.1","pct_safe":"4.5","critical_samples":"64","pct_critical":"95.5","main_issue":"Arsenic (93%)","last_sample":"2026-10-27","latest_risk":"CRITICAL","latest_WQI":"40.2","WQI_category":"Good","risk_score":"95.5"},{"station_id":"ST08","station_name":"Nagaur Handpump","city":"Nagaur","state":"Rajasthan","latitude":"27.2","longitude":"73.73","source_type":"Groundwater","samples":"70","mean_WQI":"109.5","median_WQI":"110.0","pct_safe":"7.1","critical_samples":"65","pct_critical":"92.9","main_issue":"Fluoride (91%)","last_sample":"2026-10-24","latest_risk":"CRITICAL","latest_WQI":"116.3","WQI_category":"Unsuitable","risk_score":"92.9"},{"station_id":"ST07","station_name":"Nalgonda Village Well","city":"Nalgonda","state":"Telangana","latitude":"17.05","longitude":"79.27","source_type":"Groundwater","samples":"68","mean_WQI":"108.7","median_WQI":"108.0","pct_safe":"8.8","critical_samples":"62","pct_critical":"91.2","main_issue":"Fluoride (91%)","last_sample":"2026-10-25","latest_risk":"CRITICAL","latest_WQI":"145.3","WQI_category":"Unsuitable","risk_score":"91.2"},{"station_id":"ST24","station_name":"Pune Khadakwasla","city":"Pune","state":"Maharashtra","latitude":"18.44","longitude":"73.77","source_type":"Lake/Reservoir","samples":"70","mean_WQI":"55.1","median_WQI":"52.1","pct_safe":"0.0","critical_samples":"70","pct_critical":"100.0","main_issue":"E_coli (100%)","last_sample":"2026-10-08","latest_risk":"CRITICAL","latest_WQI":"52.8","WQI_category":"Poor","risk_score":"100.0"},{"station_id":"ST21","station_name":"Shimla Gumma Spring","city":"Shimla","state":"Himachal Pradesh","latitude":"31.1","longitude":"77.17","source_type":"Spring","samples":"66","mean_WQI":"23.2","median_WQI":"22.5","pct_safe":"97.0","critical_samples":"1","pct_critical":"1.5","main_issue":"E_coli (2%)","last_sample":"2026-10-26","latest_risk":"LOW","latest_WQI":"22.6","WQI_category":"Excellent","risk_score":"2.4"},{"station_id":"ST06","station_name":"Vapi GIDC Borewell","city":"Vapi","state":"Gujarat","latitude":"20.37","longitude":"72.91","source_type":"Groundwater","samples":"62","mean_WQI":"70.0","median_WQI":"69.6","pct_safe":"0.0","critical_samples":"62","pct_critical":"100.0","main_issue":"E_coli (100%)","last_sample":"2026-10-23","latest_risk":"CRITICAL","latest_WQI":"71.7","WQI_category":"Poor","risk_score":"100.0"},{"station_id":"ST23","station_name":"Varanasi Assi Ghat","city":"Varanasi","state":"Uttar Pradesh","latitude":"25.29","longitude":"83.01","source_type":"River","samples":"70","mean_WQI":"109.0","median_WQI":"109.9","pct_safe":"0.0","critical_samples":"70","pct_critical":"100.0","main_issue":"E_coli (100%)","last_sample":"2026-10-12","latest_risk":"CRITICAL","latest_WQI":"91.7","WQI_category":"Unsuitable","risk_score":"100.0"}];
-const source=$('source'),station=$('station');
-source.add(new Option('All sources',''));for(const type of [...new Set(records.map(x=>x.source_type))].sort())source.add(new Option(type,type));
-function rows(){return records.filter(x=>!source.value||x.source_type===source.value)}
-function choose(){station.replaceChildren();for(const x of rows())station.add(new Option(x.city+' · '+x.station_name,x.station_id));draw()}
-function draw(){
- const r=records.find(x=>x.station_id===station.value),group=rows().sort((a,b)=>b.mean_WQI-a.mean_WQI);
- $('summary').innerHTML=metric('Samples',r.samples)+metric('Mean WQI',r.mean_WQI)+metric('Latest WQI',r.latest_WQI)+metric('Critical samples',r.critical_samples);
- $('readout').innerHTML='<div class="notice"><b>'+r.station_name+' · '+r.city+'</b><br>'+r.source_type+' · Last simulated reading on '+r.last_sample+'<br>Most frequent issue · '+r.main_issue.replace('E_coli','E. coli')+'</div>';
- $('rank').innerHTML=group.map(x=>bar((x===r?'● ':'')+x.station_name,x.mean_WQI,100*x.mean_WQI/group[0].mean_WQI)).join('');
- $('rank').scrollTop=0
+const $=s=>document.querySelector(s),all=s=>Array.from(document.querySelectorAll(s)),fields=['state','source_type','station_name','risk_level'];
+let rows,plots,idx=0,filtered=false;
+function show(i){idx=i;all('article').forEach((a,j)=>a.hidden=i!==j);all('nav button').forEach((b,j)=>b.classList.toggle('active',i===j));if(!plots||!window.Plotly)return;
+if(i!==0&&filtered){$('#clear').click();return show(i)}
+for(const block of all('article')[i].querySelectorAll('.chart')){
+ const f=plots[+block.dataset.plot];Plotly.react(block,f.data,f.layout,{responsive:true,displaylogo:false,scrollZoom:false}).catch(()=>block.innerText='Chart unavailable. See full report.');
+}}
+all('nav button').forEach((b,i)=>b.onclick=()=>show(i));show(0)
+function filter(reset=false){
+ filtered=!reset;
+ const list=rows.filter(r=>fields.every(k=>!$('#'+k).value||r[k]===$('#'+k).value)&&r.day>=$('#start').value&&r.day<=$('#end').value);
+ const good=a=>100*a.filter(r=>r.is_safe).length/a.length,nums=list.map(r=>r.WQI).filter(x=>x!=null).sort((a,b)=>a-b),n=nums.length;
+ const vals=[list.length.toLocaleString('en-US'),list.length?good(list).toFixed(1)+'%':'—',list.filter(r=>r.risk_level==='CRITICAL').length.toLocaleString('en-US'),n?Math.round((nums[n>>1]+nums[(n-1)>>1])/2):'—',new Set(list.map(r=>r.station_name)).size,list.filter(r=>r.event).length];
+ all('main>.columns section div').forEach((e,j)=>e.textContent=vals[j]);
+ const risk=plots[0].data[0];risk.x=risk.y.map(k=>list.filter(r=>k.endsWith(r.risk_level)).length);risk.text=risk.x.map(n=>n.toLocaleString('en-US')+'  ('+Math.round(100*n/(list.length||1))+'%)');plots[0].layout.xaxis.range=[0,1.3*Math.max(1,...risk.x)];
+ for(const t of plots[1].data)t.x=t.y.map(k=>{const g=list.filter(r=>r.source_type===k);return 100*g.filter(r=>r.WQI_category===t.name).length/(g.length||1)});
+ for(const t of plots[2].data){const sub=list.filter(r=>r.source_type===t.name),months=[...new Set(sub.map(r=>r.day.slice(0,7)))].sort(),v=months.map(m=>good(sub.filter(r=>r.day.startsWith(m))));t.x=months.map(m=>m+'-01');t.y=v.map((x,i)=>v.slice(Math.max(0,i-2),i+1).reduce((a,b)=>a+b,0)/Math.min(3,i+1))}
+ $('#priority').closest('article').querySelectorAll('h2,p,#priority').forEach(e=>e.hidden=filtered);$('#loading').textContent=list.length?'':'No matching records.';show(0)
 }
-source.onchange=choose;station.onchange=draw;choose()
+function init(){
+ for(const k of fields){const s=$('#'+k);for(const v of [...new Set(rows.map(r=>r[k]))].sort())s.add(new Option(v,v));s.onchange=()=>filter()}
+ const days=rows.map(r=>r.day).sort();for(const k of ['start','end']){const s=$('#'+k);s.min=days[0];s.max=days.at(-1);s.value=k==='start'?s.min:s.max;s.onchange=()=>filter()}
+ $('#clear').onclick=()=>{fields.forEach(k=>$('#'+k).value='');$('#start').value=days[0];$('#end').value=days.at(-1);filter(true)};
+ $('#loading').textContent='';show(idx)
+}
+function unavailable(){$('#loading').innerHTML='Chart load interrupted. <a href="./">Retry</a>'}
+Promise.all(['charts','rows'].map(k=>fetch('./browser/'+k+'.json').then(r=>r.json()))).then(r=>{[plots,rows]=r;const js=document.createElement('script');js.src='./browser/plotly.min.js';js.onload=init;js.onerror=unavailable;document.head.append(js)}).catch(unavailable)
 </script></body></html>
